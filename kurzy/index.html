@@ -1,556 +1,559 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>FG Coffee — Kurzy</title>
-
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    html{
-      scroll-behavior:smooth;
+    html {
+      scroll-behavior: smooth;
     }
 
-    body{
-      font-family:'Inter',sans-serif;
-      background:#f5f3ef;
-      color:#111;
-      line-height:1.7;
-      -webkit-font-smoothing:antialiased;
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f3ef;
+      color: #111;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a{
-      text-decoration:none;
-      color:inherit;
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
-    .hero{
-      padding:120px 24px 90px;
-      text-align:center;
+    .hero {
+      padding: 120px 24px 90px;
+      text-align: center;
     }
 
-    .hero h1{
-      font-size:68px;
-      letter-spacing:6px;
-      margin-bottom:18px;
+    .hero h1 {
+      font-size: 68px;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
     }
 
-    .hero p{
-      font-size:21px;
-      max-width:760px;
-      margin:auto;
-      color:#555;
+    .hero p {
+      font-size: 21px;
+      max-width: 760px;
+      margin: auto;
+      color: #555;
     }
 
-    .button{
-      display:inline-block;
-      padding:14px 28px;
-      border-radius:999px;
-      background:#111;
-      color:white;
-      border:none;
-      cursor:pointer;
-      transition:0.25s ease;
-      font-family:'Inter',sans-serif;
-      font-size:15px;
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #111;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
     }
 
-    .button:hover{
-      transform:translateY(-2px);
-      opacity:0.92;
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
     }
 
-    .container{
-      max-width:1150px;
-      margin:auto;
-      padding:0 24px 120px;
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 24px 120px;
     }
 
-    .section{
-      margin-bottom:110px;
+    .section {
+      margin-bottom: 110px;
     }
 
-    .section h3{
-      font-size:14px;
-      text-transform:uppercase;
-      letter-spacing:3px;
-      margin-bottom:32px;
-      color:#777;
+    .section h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+      color: #777;
     }
 
-    .course-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:26px;
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
     }
 
-    .course-card{
-      background:white;
-      border-radius:32px;
-      overflow:hidden;
-      box-shadow:0 10px 30px rgba(0,0,0,0.04);
-      transition:0.25s ease;
+    .course-card {
+      cursor: pointer;
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      transition: 0.25s ease;
     }
 
-    .course-card:hover{
-      transform:translateY(-4px);
-      box-shadow:0 18px 40px rgba(0,0,0,0.08);
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
     }
 
-    .course-card img{
-      width:100%;
-      height:260px;
-      object-fit:cover;
+    .course-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
     }
 
-    .course-content{
-      padding:30px;
+    .course-content {
+      padding: 30px;
     }
 
-    .course-content h4{
-      font-size:28px;
-      margin-bottom:14px;
-      line-height:1.2;
+    .course-content h4 {
+      font-size: 28px;
+      margin-bottom: 14px;
+      line-height: 1.2;
     }
 
-    .course-content p{
-      color:#666;
-      font-size:16px;
-      margin-bottom:22px;
+    .course-content p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 22px;
     }
 
-    .course-meta{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-bottom:22px;
+    .course-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
     }
 
-    .tag{
-      background:#f5f3ef;
-      padding:10px 14px;
-      border-radius:999px;
-      font-size:13px;
+    .tag {
+      background: #f5f3ef;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
     }
 
-    .price{
-      font-size:30px;
-      font-weight:700;
+    .price {
+      font-size: 30px;
+      font-weight: 700;
     }
 
-    .calendar-modern{
-      background:white;
-      border-radius:32px;
-      padding:32px;
-      box-shadow:0 10px 30px rgba(0,0,0,0.04);
-      max-width:760px;
+    .card-more {
+      margin-top: 16px;
+      color: #777;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .calendar-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:28px;
+    .course-card:focus-visible {
+      outline: 3px solid #777;
+      outline-offset: 4px;
     }
 
-    .calendar-current h4{
-      font-size:24px;
-      margin-bottom:2px;
+    .detail-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
     }
 
-    .calendar-current span{
-      font-size:12px;
-      color:#777;
+    .detail-dates {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
     }
 
-    .calendar-nav{
-      width:42px;
-      height:42px;
-      border:none;
-      border-radius:999px;
-      background:#f5f3ef;
-      cursor:pointer;
-      transition:0.2s ease;
-      font-size:16px;
+    .detail-date {
+      background: #f5f3ef;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .calendar-nav:hover{
-      background:#111;
-      color:white;
+    .detail-date strong {
+      display: block;
+      color: #111;
     }
 
-    .calendar-days{
-      display:grid;
-      grid-template-columns:repeat(7,1fr);
-      margin-bottom:10px;
-      color:#999;
-      font-size:11px;
-      text-transform:uppercase;
-      letter-spacing:1px;
+    .detail-date span {
+      font-size: 13px;
+      color: #666;
     }
 
-    .calendar-days div{
-      text-align:center;
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
     }
 
-    .calendar-grid{
-      display:grid;
-      grid-template-columns:repeat(7,1fr);
-      gap:8px;
+    .button-light {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #f5f3ef;
+      color: #111;
+      border: 0;
+      cursor: pointer;
+      font: 500 14px 'Inter', sans-serif;
     }
 
-    .calendar-day{
-      aspect-ratio:1/1;
-      background:#f5f3ef;
-      border-radius:14px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      position:relative;
-      font-size:14px;
-      transition:0.2s ease;
+    .modal-box .detail-description {
+      color: #666;
+      margin: 14px 0 0;
     }
 
-    .calendar-day.empty{
-      background:transparent;
+    .calendar-modern {
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      max-width: 760px;
     }
 
-    .calendar-day.active{
-      background:#111;
-      color:white;
-      cursor:pointer;
+    .calendar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
     }
 
-    .calendar-day.full{
-      background:#bcbcbc;
-      color:white;
+    .calendar-current h4 {
+      font-size: 24px;
+      margin-bottom: 2px;
     }
 
-    .calendar-day:hover{
-      transform:translateY(-2px);
+    .calendar-current span {
+      font-size: 12px;
+      color: #777;
     }
 
-    .calendar-tooltip{
-      position:absolute;
-      bottom:115%;
-      left:50%;
-      transform:translateX(-50%);
-      width:220px;
-      background:#111;
-      color:white;
-      padding:14px;
-      border-radius:18px;
-      opacity:0;
-      pointer-events:none;
-      transition:0.2s ease;
-      font-size:12px;
-      line-height:1.6;
-      z-index:10;
+    .calendar-nav {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 999px;
+      background: #f5f3ef;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: 16px;
     }
 
-    .calendar-tooltip.show{
-      opacity:1;
+    .calendar-nav:hover {
+      background: #111;
+      color: white;
     }
 
-    .calendar-info{
-      margin-top:24px;
-      padding-top:20px;
-      border-top:1px solid #ececec;
-      color:#666;
-      font-size:14px;
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 10px;
+      color: #999;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
-    .workshop-list{
-      margin-top:24px;
-      display:flex;
-      flex-direction:column;
-      gap:14px;
+    .calendar-days div {
+      text-align: center;
     }
 
-    .workshop-item{
-      background:#f5f3ef;
-      border-radius:18px;
-      padding:18px;
-      display:flex;
-      justify-content:space-between;
-      gap:20px;
-      align-items:flex-start;
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
     }
 
-    .workshop-date{
-      font-size:13px;
-      color:#777;
-      min-width:90px;
+    .calendar-day {
+      aspect-ratio: 1/1;
+      background: #f5f3ef;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 14px;
+      transition: 0.2s ease;
     }
 
-    .workshop-content{
-      flex:1;
-      color:#666;
-      font-size:14px;
+    .calendar-day.empty {
+      background: transparent;
     }
 
-    .workshop-content strong{
-      display:block;
-      margin-bottom:4px;
-      color:#111;
+    .calendar-day.active {
+      background: #111;
+      color: white;
+      cursor: pointer;
     }
 
-    .workshop-status{
-      background:white;
-      padding:8px 12px;
-      border-radius:999px;
-      font-size:12px;
-      white-space:nowrap;
+    .calendar-day.full {
+      background: #bcbcbc;
+      color: white;
     }
 
-    .modal{
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,0.45);
-      backdrop-filter:blur(8px);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:20px;
-      opacity:0;
-      pointer-events:none;
-      transition:0.25s ease;
-      z-index:999;
-      overflow-y:auto;
+    .calendar-day:hover {
+      transform: translateY(-2px);
     }
 
-    .modal.show{
-      opacity:1;
-      pointer-events:auto;
+    .calendar-tooltip {
+      position: absolute;
+      bottom: 115%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      background: #111;
+      color: white;
+      padding: 14px;
+      border-radius: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      font-size: 12px;
+      line-height: 1.6;
+      z-index: 10;
     }
 
-    .modal-box{
-      background:white;
-      width:100%;
-      max-width:620px;
-      border-radius:32px;
-      padding:34px;
-      position:relative;
-      max-height:90vh;
-      overflow-y:auto;
+    .calendar-tooltip.show {
+      opacity: 1;
     }
 
-    .modal-close{
-      position:absolute;
-      top:20px;
-      right:20px;
-      width:42px;
-      height:42px;
-      border:none;
-      border-radius:999px;
-      background:#f5f3ef;
-      cursor:pointer;
-      font-size:18px;
+    .calendar-info {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #ececec;
+      color: #666;
+      font-size: 14px;
     }
 
-    .modal-box h4{
-      font-size:34px;
-      margin-bottom:10px;
+    .workshop-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .modal-box p{
-      color:#666;
-      margin-bottom:28px;
+    .workshop-item {
+      background: #f5f3ef;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
     }
 
-    .form-group{
-      margin-bottom:18px;
+    .workshop-date {
+      font-size: 13px;
+      color: #777;
+      min-width: 90px;
+    }
+
+    .workshop-content {
+      flex: 1;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .workshop-content strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #111;
+    }
+
+    .workshop-status {
+      background: white;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 32px;
+      padding: 34px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 999px;
+      background: #f5f3ef;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .modal-box h4 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: #666;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
     }
 
     .form-group input,
-    .form-group textarea{
-      width:100%;
-      padding:18px 20px;
-      border:none;
-      border-radius:18px;
-      background:#f5f3ef;
-      font-family:'Inter',sans-serif;
-      font-size:15px;
-      outline:none;
+    .form-group textarea {
+      width: 100%;
+      padding: 18px 20px;
+      border: none;
+      border-radius: 18px;
+      background: #f5f3ef;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
     }
 
-    .form-group textarea{
-      min-height:120px;
-      resize:vertical;
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
     }
 
-    .gdpr{
-      display:flex;
-      gap:12px;
-      align-items:flex-start;
-      margin:22px 0 28px;
-      font-size:14px;
-      color:#666;
+    .gdpr {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 22px 0 28px;
+      font-size: 14px;
+      color: #666;
     }
 
-    .gdpr input{
-      margin-top:4px;
+    .gdpr input {
+      margin-top: 4px;
     }
 
-    .gdpr a{
-      text-decoration:underline;
+    .gdpr a {
+      text-decoration: underline;
     }
 
-    .location-box{
-      margin-top:28px;
-      padding-top:24px;
-      border-top:1px solid #ececec;
-      color:#666;
-      font-size:14px;
-      line-height:1.8;
+    .location-box {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #ececec;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
-    footer{
-      text-align:center;
-      padding:60px 20px;
-      color:#777;
-      font-size:14px;
-    }
-    .coming-soon{
-  position:fixed;
-  inset:0;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  font-size:clamp(80px,10vw,200px);
-  font-weight:900;
-  letter-spacing:12px;
-
-  color:rgba(0,0,0,0.10);
-
-  transform:rotate(-20deg);
-
-  pointer-events:none;
-  user-select:none;
-
-  z-index:999;
-  text-transform:uppercase;
-}
-    .coming-soon{
-  position:fixed;
-  inset:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  font-size:clamp(80px,10vw,200px);
-
-  font-weight:900;
-  letter-spacing:12px;
-  color:rgba(0,0,0,0.10);
-
-  transform:rotate(-20deg);
-
-  pointer-events:none;
-  user-select:none;
-
-  z-index:999;
-}
-
-    @media (max-width:950px){
-
-      .course-grid{
-        grid-template-columns:1fr;
-      }
-
-    }
-    @media (max-width:768px){
-
-  .coming-soon{
-    font-size:48px;
-    letter-spacing:4px;
-    transform:rotate(-25deg);
-  }
-
-}
-
-    @media (max-width:768px){
-
-      .hero{
-        padding:90px 20px 70px;
-      }
-
-      .hero h1{
-        font-size:46px;
-        letter-spacing:4px;
-      }
-
-      .hero p{
-        font-size:18px;
-      }
-
-      .course-card img{
-        height:230px;
-      }
-
-      .course-content{
-        padding:24px;
-      }
-
-      .course-content h4{
-        font-size:24px;
-      }
-
-      .calendar-modern{
-        padding:22px;
-      }
-
-      .calendar-grid{
-        gap:6px;
-      }
-
-      .calendar-day{
-        font-size:13px;
-        border-radius:10px;
-      }
-
-      .calendar-tooltip{
-        width:170px;
-        font-size:11px;
-      }
-
-      .workshop-item{
-        flex-direction:column;
-        gap:10px;
-      }
-
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: #777;
+      font-size: 14px;
     }
 
+    @media (max-width: 950px) {
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 90px 20px 70px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+        letter-spacing: 4px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .course-card img {
+        height: 230px;
+      }
+
+      .course-content {
+        padding: 24px;
+      }
+
+      .course-content h4 {
+        font-size: 24px;
+      }
+
+      .calendar-modern {
+        padding: 22px;
+      }
+
+      .calendar-grid {
+        gap: 6px;
+      }
+
+      .calendar-day {
+        font-size: 13px;
+        border-radius: 10px;
+      }
+
+      .calendar-tooltip {
+        width: 170px;
+        font-size: 11px;
+      }
+
+      .workshop-item {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
   </style>
-
 </head>
 
 <body>
-<div class="coming-soon">
-  PŘIPRAVUJEME
-</div>
-  <section class="hero">
 
+  <section class="hero">
     <h1>KURZY & WORKSHOPY</h1>
 
     <p>
@@ -563,27 +566,24 @@
     <a class="button" href="/">
       ← Zpět na hlavní stránku
     </a>
-
   </section>
 
   <div class="container">
 
     <section class="section">
-
       <h3>Kurzy</h3>
 
       <div class="course-grid">
 
-        <div class="course-card">
-
-          <img src="/gallery4.jpg">
+        <div class="course-card" data-course="barista" role="button" tabindex="0">
+          <img src="/gallery4.jpg" alt="Příprava espressa během baristického kurzu">
 
           <div class="course-content">
-
             <h4>Základní baristický kurz</h4>
 
             <p>
-              Naučíš se správně připravit espresso, pracovat s mlékem a osvojíš si workflow za barem.
+              Naučíš se správně připravit espresso, pracovat s mlékem
+              a osvojíš si workflow za barem.
             </p>
 
             <div class="course-meta">
@@ -591,24 +591,21 @@
               <div class="tag">3–4 osoby</div>
             </div>
 
-            <div class="price">
-              2 800 Kč
-            </div>
-
+            <div class="price">3 800 Kč</div>
+            <div class="card-more">Zjistit více a zobrazit termíny →</div>
           </div>
-
         </div>
 
-        <div class="course-card">
-
-          <img src="/latte_art2.jpg">
+        <div class="course-card" data-course="latte" role="button" tabindex="0">
+          <img src="/latte_art2.jpg" alt="Latte art">
 
           <div class="course-content">
-
             <h4>Základní latte art</h4>
 
             <p>
-              Jak správně napěnit mléko a vytvořit své první srdíčko nebo tulipán. Provedu tě základními technikami a dám ti všechny důležité tipy.
+              Jak správně napěnit mléko a vytvořit své první srdíčko
+              nebo tulipán. Provedu tě základními technikami a dám ti
+              všechny důležité tipy.
             </p>
 
             <div class="course-meta">
@@ -616,73 +613,53 @@
               <div class="tag">2–3 osoby</div>
             </div>
 
-            <div class="price">
-              2 500 Kč
-            </div>
-
+            <div class="price">2 500 Kč</div>
+            <div class="card-more">Zjistit více →</div>
           </div>
-
         </div>
 
-        <div class="course-card">
-
-          <img src="/cupping1.jpg">
+        <div class="course-card" data-course="cupping" role="button" tabindex="0">
+          <img src="/cupping1.jpg" alt="Degustace výběrové kávy">
 
           <div class="course-content">
-
             <h4>Skupinový cupping</h4>
 
             <p>
-              Řízená degustace výběrových káv a objevování chutí napříč zpracováním i původem. Ochutnáme společně 9-12 vzorků káv z různých pražíren.
+              Řízená degustace výběrových káv a objevování chutí napříč
+              zpracováním i původem. Ochutnáme společně 9–12 vzorků
+              káv z různých pražíren.
             </p>
 
             <div class="course-meta">
               <div class="tag">2 hodiny</div>
-              <div class="tag">až 11 osob</div>
+              <div class="tag">Až 11 osob</div>
             </div>
 
-            <div class="price">
-              300 Kč
-            </div>
-
+            <div class="price">300 Kč</div>
+            <div class="card-more">Zjistit více →</div>
           </div>
-
         </div>
 
       </div>
-
     </section>
 
     <section class="section">
-
       <h3>Kalendář kurzů</h3>
 
       <div class="calendar-modern">
 
         <div class="calendar-top">
-
-          <button class="calendar-nav" onclick="changeMonth(-1)">
-            ←
-          </button>
+          <button class="calendar-nav" onclick="changeMonth(-1)">←</button>
 
           <div class="calendar-current">
-
             <h4 id="calendarMonth"></h4>
-
-            <span>
-              Klikni na termín pro rezervaci.
-            </span>
-
+            <span>Klikni na veřejný termín a rovnou se přihlas.</span>
           </div>
 
-          <button class="calendar-nav" onclick="changeMonth(1)">
-            →
-          </button>
-
+          <button class="calendar-nav" onclick="changeMonth(1)">→</button>
         </div>
 
         <div class="calendar-days">
-
           <div>Po</div>
           <div>Út</div>
           <div>St</div>
@@ -690,35 +667,54 @@
           <div>Pá</div>
           <div>So</div>
           <div>Ne</div>
-
         </div>
 
         <div class="calendar-grid" id="calendarGrid"></div>
-
         <div class="calendar-info" id="calendarInfo"></div>
-
         <div class="workshop-list" id="workshopList"></div>
 
       </div>
-
     </section>
 
   </div>
 
   <footer>
-    Filip Grygar © 2026
+    Filip Grygar © 2027
   </footer>
 
-  <div class="modal" id="bookingModal">
-
+  <!-- DETAIL KURZU -->
+  <div class="modal" id="courseDetailModal" aria-hidden="true">
     <div class="modal-box">
 
-      <button class="modal-close" onclick="closeModal()">
-        ×
-      </button>
+      <button class="modal-close" type="button" onclick="closeCourseDetails()">×</button>
 
-      <h4>Rezervace kurzů</h4>
+      <h4 id="detailTitle"></h4>
+      <p class="detail-description" id="detailDescription"></p>
 
+      <div class="detail-meta" id="detailMeta"></div>
+      <div class="price" id="detailPrice"></div>
+      <div id="detailDates" class="detail-dates"></div>
+
+      <div class="detail-actions">
+        <button class="button" id="detailBookButton" type="button">
+          Poptat kurz
+        </button>
+
+        <button class="button-light" type="button" onclick="closeCourseDetails()">
+          Zavřít
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REZERVAČNÍ FORMULÁŘ -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-box">
+
+      <button class="modal-close" onclick="closeModal()">×</button>
+
+      <h4>Rezervace kurzu</h4>
       <p id="modalWorkshop"></p>
 
       <form
@@ -728,75 +724,57 @@
       >
 
         <div class="form-group">
-
           <input
             type="text"
             name="Jméno"
             placeholder="Jméno a příjmení"
             required
           >
-
         </div>
 
         <div class="form-group">
-
           <input
             type="tel"
             name="Telefon"
             placeholder="Telefon"
             required
           >
-
         </div>
 
         <div class="form-group">
-
           <input
             type="email"
             name="Email"
             placeholder="E-mail"
             required
           >
-
         </div>
 
         <div class="form-group">
-
           <input
             type="text"
             name="Fakturační adresa"
             placeholder="Fakturační adresa"
             required
           >
-
         </div>
 
         <div class="form-group">
-
           <textarea
             name="Poznámka"
             placeholder="Poznámka"
           ></textarea>
-
         </div>
 
-        <input
-          type="hidden"
-          name="Kurz"
-          id="selectedWorkshop"
-        >
+        <input type="hidden" name="Kurz" id="selectedWorkshop">
 
         <div class="gdpr">
-
-          <input type="checkbox" required>
+          <input type="checkbox" name="GDPR souhlas" value="Ano" required>
 
           <div>
             Souhlasím se zpracováním osobních údajů dle
-            <a href="/gdpr/" target="_blank">
-              GDPR podmínek
-            </a>
+            <a href="/gdpr/" target="_blank">GDPR podmínek</a>.
           </div>
-
         </div>
 
         <button class="button" type="submit">
@@ -806,81 +784,90 @@
       </form>
 
       <div class="location-box">
-
-        <strong>
-          Platba kurzu
-        </strong>
-
+        <strong>Platba kurzu</strong>
         <br><br>
-
-        Na základě potvrzení rezervace bude vystavena faktura, která ti bude doručena na e-mail.
-        Přesné informace k místu konání a další informace obdržíš po zaplacení na e-mail.
-
+        Na základě potvrzení rezervace bude vystavena faktura,
+        která ti bude doručena na e-mail. Organizační informace
+        obdržíš také e-mailem.
       </div>
 
     </div>
-
   </div>
 
   <script>
 
+    // ==========================================
+    // VYPSANÉ TERMÍNY
+    // ==========================================
+
     const workshops = [
 
       {
-        date: "2026-10-02",
+        date: "2027-01-15",
         title: "Základní baristický kurz",
         text: "Naučíš se správně připravit espresso, pracovat s mlékem a osvojíš si workflow za barem.",
+        time: "17:00",
+        location: "Pražírna co•bean, Králův Dvůr",
         capacity: 4,
-        reserved: 2,
-        price: "2 800 Kč"
+        reserved: 0,
+        price: "3 800 Kč",
+        public: true
       },
+
       {
-        date: "2026-09-30",
-        title: "Základní latte art",
-        text: "Jak správně napěnit mléko a vytvořit první srdíčko nebo tulipán.",
-        capacity: 3,
-        reserved: 1,
-        price: "2 600 Kč"
-      },
-        {
-        date: "2026-09-25",
+        date: "2027-01-25",
         title: "Základní baristický kurz",
         text: "Naučíš se správně připravit espresso, pracovat s mlékem a osvojíš si workflow za barem.",
+        time: "17:00",
+        location: "Pražírna co•bean, Králův Dvůr",
         capacity: 4,
-        reserved: 1,
-        price: "2 800 Kč"
+        reserved: 0,
+        price: "3 800 Kč",
+        public: true
       },
+
       {
-        date: "2026-11-02",
-        title: "Cupping (veřejný)",
-        text: "Cupping pod záštitou pražírny co-bean na narozeninové oslavě kavárny Mezi Dvorky v Berouně. (rezervace není potřeba, stačí dorazit.)",
+        date: "2027-01-29",
+        title: "Soukromé školení – kavárna Chomutov",
+        text: "Soukromé školení pro tým kavárny Chomutov. Termín není otevřený veřejným rezervacím.",
+        time: "",
+        location: "Chomutov",
         capacity: 0,
         reserved: 0,
-        price: "ZDARMA"
-      },
-     
-       
+        price: "Soukromé školení",
+        public: false
+      }
 
     ];
 
     const monthNames = [
-      "Leden","Únor","Březen","Duben","Květen","Červen",
-      "Červenec","Srpen","Září","Říjen","Listopad","Prosinec"
+      "Leden", "Únor", "Březen", "Duben",
+      "Květen", "Červen", "Červenec", "Srpen",
+      "Září", "Říjen", "Listopad", "Prosinec"
     ];
 
-    let currentDate = new Date();
+    let currentDate = new Date(2027, 0, 1);
 
-    function getStatus(workshop){
 
-      if(workshop.reserved >= workshop.capacity){
-        return `Obsazeno ${workshop.capacity}/${workshop.capacity}`;
+    // ==========================================
+    // KALENDÁŘ
+    // ==========================================
+
+    function getStatus(workshop) {
+
+      if (!workshop.public) {
+        return "Soukromé školení";
+      }
+
+      if (workshop.reserved >= workshop.capacity) {
+        return "Obsazeno";
       }
 
       return `Volná místa ${workshop.capacity - workshop.reserved}/${workshop.capacity}`;
-
     }
 
-    function renderCalendar(){
+
+    function renderCalendar() {
 
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
@@ -888,102 +875,71 @@
       document.getElementById("calendarMonth").innerText =
         `${monthNames[month]} ${year}`;
 
-      const grid =
-        document.getElementById("calendarGrid");
-
+      const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
 
-      const firstDay =
-        new Date(year, month, 1);
+      const firstDay = new Date(year, month, 1);
 
-      let startDay =
-        firstDay.getDay() - 1;
+      let startDay = firstDay.getDay() - 1;
 
-      if(startDay < 0){
+      if (startDay < 0) {
         startDay = 6;
       }
 
-      const daysInMonth =
-        new Date(year, month + 1, 0).getDate();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      for(let i = 0; i < startDay; i++){
+      for (let i = 0; i < startDay; i++) {
 
-        const empty =
-          document.createElement("div");
-
-        empty.className =
-          "calendar-day empty";
-
+        const empty = document.createElement("div");
+        empty.className = "calendar-day empty";
         grid.appendChild(empty);
 
       }
 
-      for(let day = 1; day <= daysInMonth; day++){
+      for (let day = 1; day <= daysInMonth; day++) {
 
         const dateString =
-          `${year}-${String(month + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+          `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-        const workshop =
-          workshops.find(w => w.date === dateString);
+        const workshop = workshops.find(w => w.date === dateString);
 
-        const dayElement =
-          document.createElement("div");
+        const dayElement = document.createElement("div");
 
-        dayElement.className =
-          "calendar-day";
+        dayElement.className = "calendar-day";
+        dayElement.innerHTML = `${day}`;
 
-        dayElement.innerHTML =
-          `${day}`;
+        if (workshop) {
 
-        if(workshop){
-
-          if(workshop.reserved >= workshop.capacity){
-
+          if (!workshop.public || workshop.reserved >= workshop.capacity) {
             dayElement.classList.add("full");
-
           } else {
-
             dayElement.classList.add("active");
-
           }
 
           dayElement.innerHTML += `
-
             <div class="calendar-tooltip">
-
-              <strong>
-                ${workshop.title}
-              </strong>
-
+              <strong>${workshop.title}</strong>
               <br>
-
               ${workshop.text}
-
               <br><br>
-
+              ${workshop.time ? workshop.time + " · " : ""}
+              ${workshop.location}
+              <br><br>
               ${getStatus(workshop)}
-
             </div>
-
           `;
 
           dayElement.addEventListener("click", () => {
 
-            document
-              .querySelectorAll(".calendar-tooltip")
-              .forEach(t =>
-                t.classList.remove("show")
-              );
+            document.querySelectorAll(".calendar-tooltip").forEach(t => {
+              t.classList.remove("show");
+            });
 
-            const tooltip =
-              dayElement.querySelector(".calendar-tooltip");
-
+            const tooltip = dayElement.querySelector(".calendar-tooltip");
             tooltip.classList.add("show");
 
-            if(workshop.reserved < workshop.capacity){
-
+            if (workshop.public && workshop.reserved < workshop.capacity) {
               openModal(workshop);
-
             }
 
           });
@@ -994,65 +950,62 @@
 
       }
 
-      const workshopList =
-        document.getElementById("workshopList");
 
-      const currentMonthEvents =
-        workshops.filter(w => {
+      // SEZNAM TERMÍNŮ
 
-          const d = new Date(w.date);
+      const workshopList = document.getElementById("workshopList");
 
-          return d.getMonth() === month &&
-                 d.getFullYear() === year;
+      const currentMonthEvents = workshops
+        .filter(w => {
+          const d = new Date(w.date + "T12:00:00");
+          return d.getMonth() === month && d.getFullYear() === year;
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
 
-        });
-
-      if(currentMonthEvents.length > 0){
+      if (currentMonthEvents.length > 0) {
 
         document.getElementById("calendarInfo").innerHTML =
-          `Aktuálně vypsané termíny kurzů ☕`;
+          "Aktuálně vypsané termíny kurzů ☕";
 
-        workshopList.innerHTML =
-          currentMonthEvents.map(event => {
+        workshopList.innerHTML = currentMonthEvents.map(event => {
 
-            const d = new Date(event.date);
+          const d = new Date(event.date + "T12:00:00");
 
-            return `
+          return `
+            <div class="workshop-item">
 
-              <div class="workshop-item">
+              <div class="workshop-date">
+                ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}
+              </div>
 
-                <div class="workshop-date">
+              <div class="workshop-content">
 
-                  ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}
+                <strong>${event.title}</strong>
 
-                </div>
+                ${event.text}
 
-                <div class="workshop-content">
+                ${event.time ? `<strong>Čas: ${event.time}</strong>` : ""}
 
-                  <strong>
-                    ${event.title}
-                  </strong>
+                <strong>Místo: ${event.location}</strong>
 
-                  ${event.text}
-
-                </div>
-
-                <div class="workshop-status">
-
-                  ${getStatus(event)}
-
-                </div>
+                <strong>${event.price}</strong>
 
               </div>
 
-            `;
+              <div class="workshop-status">
+                ${getStatus(event)}
+              </div>
 
-          }).join("");
+            </div>
+          `;
+
+        }).join("");
 
       } else {
 
         document.getElementById("calendarInfo").innerHTML =
-          `Momentálně nejsou vypsané další termíny workshopů. Pokud máš zájem o kurz v tomto měsící, tak mě prosím kontaktujte na e-mailu ahoj@fgcoffee.cz`;
+          `Momentálně nejsou vypsané další termíny workshopů.
+          Pokud máš zájem o kurz, kontaktuj mě na ahoj@fgcoffee.cz.`;
 
         workshopList.innerHTML = "";
 
@@ -1060,103 +1013,331 @@
 
     }
 
-    function changeMonth(direction){
 
-      currentDate.setMonth(
-        currentDate.getMonth() + direction
-      );
+    function changeMonth(direction) {
 
+      currentDate.setMonth(currentDate.getMonth() + direction);
       renderCalendar();
 
     }
 
-    function openModal(workshop){
 
-      document
-        .getElementById("bookingModal")
-        .classList.add("show");
+    // ==========================================
+    // REZERVACE
+    // ==========================================
 
-      document
-        .getElementById("modalWorkshop")
-        .innerHTML = `
+    function openModal(workshop) {
 
-          <strong>
-            ${workshop.title}
-          </strong>
+      document.getElementById("bookingModal").classList.add("show");
 
-          <br>
+      const date = new Date(workshop.date + "T12:00:00")
+        .toLocaleDateString("cs-CZ");
 
-          ${new Date(workshop.date).toLocaleDateString("cs-CZ")}
+      document.getElementById("modalWorkshop").innerHTML = `
+        <strong>${workshop.title}</strong>
+        <br>
+        ${date}
+        <br>
+        ${workshop.time} · ${workshop.location}
+        <br><br>
+        ${workshop.price} · 4 hodiny · kapacita 3–4 osoby
+      `;
 
-          <br><br>
+      document.getElementById("selectedWorkshop").value =
+        `${workshop.title} — ${date} — ${workshop.time} — ${workshop.location} — ${workshop.price}`;
 
-          ${workshop.price}
+    }
 
+
+    function closeModal() {
+
+      document.getElementById("bookingModal").classList.remove("show");
+
+    }
+
+
+    // ==========================================
+    // DETAILY KURZŮ
+    // ==========================================
+
+    const courseDetails = {
+
+      barista: {
+        title: "Základní baristický kurz",
+
+        description:
+          "Praktický úvod do světa výběrové kávy. Naučíš se správně připravit espresso, nastavit mlýnek, pracovat s kávovarem, šlehat mléko a osvojíš si základní workflow za barem. Kurz je vhodný pro začátečníky i pro ty, kteří si chtějí upevnit základy.",
+
+        meta: [
+          "4 hodiny",
+          "3–4 osoby",
+          "Pražírna co•bean · Králův Dvůr"
+        ],
+
+        price: "3 800 Kč"
+      },
+
+      latte: {
+        title: "Základní latte art",
+
+        description:
+          "Naučíš se správně napěnit mléko, pracovat s konvičkou a zvládnout první motivy, jako je srdíčko nebo tulipán. Projdeme základní techniky a praktické tipy, které ti pomohou získat jistotu při nalévání.",
+
+        meta: [
+          "3 hodiny",
+          "2–3 osoby"
+        ],
+
+        price: "2 500 Kč"
+      },
+
+      cupping: {
+        title: "Skupinový cupping",
+
+        description:
+          "Řízená degustace výběrových káv a objevování chutí napříč zpracováním i původem. Společně ochutnáme 9–12 vzorků káv z různých pražíren a ukážeme si, jak kávu hodnotit a popisovat.",
+
+        meta: [
+          "2 hodiny",
+          "Až 11 osob"
+        ],
+
+        price: "300 Kč"
+      }
+
+    };
+
+
+    function openCourseDetails(courseKey) {
+
+      const course = courseDetails[courseKey];
+
+      if (!course) return;
+
+      document.getElementById("detailTitle").textContent = course.title;
+
+      document.getElementById("detailDescription").textContent =
+        course.description;
+
+      document.getElementById("detailMeta").innerHTML =
+        course.meta.map(item => `<span class="tag">${item}</span>`).join("");
+
+      document.getElementById("detailPrice").textContent = course.price;
+
+      const dates = courseKey === "barista"
+        ? workshops.filter(w => w.public && w.title === course.title)
+        : [];
+
+      const datesBox = document.getElementById("detailDates");
+
+      if (dates.length) {
+
+        datesBox.innerHTML =
+          `<strong>Vypsané termíny – leden 2027</strong>` +
+          dates.map(w => {
+
+            const date = new Date(w.date + "T12:00:00")
+              .toLocaleDateString("cs-CZ", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              });
+
+            return `
+              <div class="detail-date">
+
+                <div>
+                  <strong>${date}</strong>
+                  <span>${w.time} · ${w.location}</span>
+                </div>
+
+                <button class="button" type="button" data-book-date="${w.date}">
+                  Rezervovat
+                </button>
+
+              </div>
+            `;
+
+          }).join("");
+
+        datesBox.querySelectorAll("[data-book-date]").forEach(button => {
+
+          button.addEventListener("click", () => {
+
+            const workshop = workshops.find(w => w.date === button.dataset.bookDate);
+
+            closeCourseDetails();
+
+            if (workshop) {
+              openModal(workshop);
+            }
+
+          });
+
+        });
+
+      } else {
+
+        datesBox.innerHTML = `
+          <p style="color:#666">
+            Aktuálně není vypsaný veřejný termín.
+            Pro individuální domluvu napiš na
+            <a href="mailto:ahoj@fgcoffee.cz">
+              <strong>ahoj@fgcoffee.cz</strong>
+            </a>.
+          </p>
         `;
 
-      document
-        .getElementById("selectedWorkshop")
-        .value =
-        `${workshop.title} — ${new Date(workshop.date).toLocaleDateString("cs-CZ")}`;
+      }
+
+      document.getElementById("detailBookButton").style.display =
+        dates.length ? "none" : "inline-block";
+
+      document.getElementById("detailBookButton").onclick = () => {
+
+        window.location.href =
+          "mailto:ahoj@fgcoffee.cz?subject=" +
+          encodeURIComponent("Poptávka kurzu: " + course.title);
+
+      };
+
+      document.getElementById("courseDetailModal").classList.add("show");
+
+      document.getElementById("courseDetailModal")
+        .setAttribute("aria-hidden", "false");
 
     }
 
-    function closeModal(){
 
-      document
-        .getElementById("bookingModal")
-        .classList.remove("show");
+    function closeCourseDetails() {
+
+      document.getElementById("courseDetailModal").classList.remove("show");
+
+      document.getElementById("courseDetailModal")
+        .setAttribute("aria-hidden", "true");
 
     }
 
-    const form =
-      document.getElementById("bookingForm");
+
+    // KLIKÁNÍ NA KURZOVÉ KARTY
+
+    document.querySelectorAll(".course-card[data-course]").forEach(card => {
+
+      card.addEventListener("click", () => {
+        openCourseDetails(card.dataset.course);
+      });
+
+      card.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+          event.preventDefault();
+
+          openCourseDetails(card.dataset.course);
+
+        }
+
+      });
+
+    });
+
+
+    document.getElementById("courseDetailModal").addEventListener("click", event => {
+
+      if (event.target.id === "courseDetailModal") {
+        closeCourseDetails();
+      }
+
+    });
+
+
+    // ==========================================
+    // ODESLÁNÍ FORMULÁŘE
+    // ==========================================
+
+    const form = document.getElementById("bookingForm");
 
     form.addEventListener("submit", async (e) => {
 
       e.preventDefault();
 
-      const data =
-        new FormData(form);
+      try {
 
-      const response =
-        await fetch(form.action, {
+        const data = new FormData(form);
+
+        const response = await fetch(form.action, {
 
           method: "POST",
-
           body: data,
 
           headers: {
-            'Accept': 'application/json'
+            "Accept": "application/json"
           }
 
         });
 
-      if(response.ok){
+        if (response.ok) {
 
-        closeModal();
+          closeModal();
 
-        alert("Vaše rezervace byla odeslána ☕");
+          alert("Děkuji! Tvoje rezervace byla odeslána. Ozvu se ti e-mailem. ☕");
 
-        form.reset();
+          form.reset();
+
+        } else {
+
+          alert("Rezervaci se nepodařilo odeslat. Zkus to prosím znovu nebo napiš na ahoj@fgcoffee.cz.");
+
+        }
+
+      } catch (error) {
+
+        alert("Nepodařilo se připojit k rezervačnímu formuláři. Zkus to prosím znovu nebo napiš na ahoj@fgcoffee.cz.");
 
       }
 
     });
+
+
+    // ==========================================
+    // ZAVÍRÁNÍ OKEN
+    // ==========================================
 
     document.addEventListener("click", (e) => {
 
-      if(!e.target.closest(".calendar-day")){
+      if (!e.target.closest(".calendar-day")) {
 
-        document
-          .querySelectorAll(".calendar-tooltip")
-          .forEach(t =>
-            t.classList.remove("show")
-          );
+        document.querySelectorAll(".calendar-tooltip").forEach(t => {
+          t.classList.remove("show");
+        });
 
       }
 
     });
+
+
+    document.getElementById("bookingModal").addEventListener("click", event => {
+
+      if (event.target.id === "bookingModal") {
+        closeModal();
+      }
+
+    });
+
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+
+        closeModal();
+        closeCourseDetails();
+
+      }
+
+    });
+
+
+    // SPUŠTĚNÍ KALENDÁŘE
 
     renderCalendar();
 
