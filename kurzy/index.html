@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -65,6 +66,12 @@ font-weight:500;
 .button:hover{
 transform:translateY(-2px);
 opacity:.9;
+}
+
+.button:disabled{
+opacity:.45;
+cursor:not-allowed;
+transform:none;
 }
 
 .container{
@@ -312,6 +319,53 @@ font-size:19px;
 margin-bottom:17px;
 }
 
+/* OBSAZENOST */
+
+.occupancy{
+margin-top:13px;
+width:100%;
+}
+
+.occupancy-label{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+font-size:12px;
+color:#666;
+margin-bottom:7px;
+}
+
+.occupancy-label strong{
+color:#222;
+font-weight:600;
+}
+
+.occupancy-track{
+height:7px;
+background:#e5e2dc;
+border-radius:20px;
+overflow:hidden;
+}
+
+.occupancy-fill{
+height:100%;
+background:#9b8064;
+border-radius:20px;
+transition:width .25s;
+}
+
+.occupancy-available{
+font-size:12px;
+margin-top:7px;
+color:#6b8069;
+font-weight:500;
+}
+
+.occupancy-full{
+color:#999;
+}
+
 .date-card{
 background:#f5f3ef;
 border-radius:17px;
@@ -337,6 +391,11 @@ color:#666;
 .date-card .button{
 font-size:12px;
 padding:11px 18px;
+}
+
+.date-card-info{
+flex:1;
+min-width:180px;
 }
 
 /* KALENDÁŘ */
@@ -475,6 +534,38 @@ white-space:nowrap;
 }
 
 /* REZERVACE */
+
+.booking-summary{
+background:#f5f3ef;
+border-radius:18px;
+padding:20px;
+margin:20px 0 25px;
+}
+
+.booking-summary h3{
+font-size:19px;
+margin-bottom:12px;
+}
+
+.booking-summary p{
+font-size:13px;
+color:#666;
+margin:5px 0;
+}
+
+.booking-summary .booking-price{
+border-top:1px solid #ddd;
+margin-top:15px;
+padding-top:13px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.booking-summary .booking-price strong{
+font-size:21px;
+color:#111;
+}
 
 .form-group{margin-bottom:15px}
 
@@ -787,7 +878,7 @@ Filip Grygar © 2027
 
 <div class="detail-title">Rezervace kurzu</div>
 
-<p id="modalWorkshop" style="color:#666;margin:15px 0 25px"></p>
+<div class="booking-summary" id="modalWorkshop"></div>
 
 <form id="bookingForm" action="https://formspree.io/f/xdabjolz" method="POST">
 
@@ -1141,6 +1232,50 @@ s ostatními.
 };
 
 
+/* POMOCNÁ FUNKCE OBSAZENOSTI */
+
+function getOccupancy(workshop){
+
+const reserved=Math.max(0,Math.min(workshop.reserved,workshop.capacity));
+const available=Math.max(0,workshop.capacity-reserved);
+const percent=workshop.capacity>0
+?Math.round((reserved/workshop.capacity)*100)
+:0;
+
+return {reserved,available,percent};
+
+}
+
+function occupancyHTML(workshop){
+
+if(!workshop.public||workshop.capacity<=0)return "";
+
+const occupancy=getOccupancy(workshop);
+
+return `
+<div class="occupancy">
+
+<div class="occupancy-label">
+<span>Obsazenost</span>
+<strong>${occupancy.reserved} / ${workshop.capacity} míst</strong>
+</div>
+
+<div class="occupancy-track">
+<div class="occupancy-fill" style="width:${occupancy.percent}%"></div>
+</div>
+
+<div class="occupancy-available ${occupancy.available===0?"occupancy-full":""}">
+${occupancy.available===0
+?"Kurz je obsazený"
+:`Zbývá ${occupancy.available} ${occupancy.available===1?"volné místo":occupancy.available<5?"volná místa":"volných míst"}`}
+</div>
+
+</div>
+`;
+
+}
+
+
 /* OTEVŘENÍ DETAILU */
 
 const detailModal=document.getElementById("detailModal");
@@ -1245,16 +1380,17 @@ month:"long",
 year:"numeric"
 });
 
-const available=w.reserved<w.capacity;
+const occupancy=getOccupancy(w);
+const available=occupancy.available>0;
 
 return `
 <div class="date-card">
 
-<div>
+<div class="date-card-info">
 <strong>${formatted}</strong>
 <span>17:00 · ${w.location}</span>
-<br>
-<span>${available?"Rezervace otevřeny":"Obsazeno"}</span>
+
+${occupancyHTML(w)}
 </div>
 
 <button class="button" data-book="${w.date}" ${available?"":"disabled"}>
@@ -1283,9 +1419,11 @@ function getStatus(w){
 
 if(!w.public)return "Soukromé školení";
 
-if(w.reserved>=w.capacity)return "Obsazeno";
+const occupancy=getOccupancy(w);
 
-return "Rezervace otevřeny";
+if(occupancy.available===0)return "Obsazeno";
+
+return `${occupancy.available} volných míst`;
 
 }
 
@@ -1328,14 +1466,12 @@ element.textContent=day;
 
 if(workshop){
 
-element.classList.add(
-workshop.public&&workshop.reserved<workshop.capacity
-?"active":"full"
-);
+const available=workshop.public&&getOccupancy(workshop).available>0;
 
-element.title=workshop.title;
+element.classList.add(available?"active":"full");
+element.title=workshop.title+" – "+getStatus(workshop);
 
-if(workshop.public&&workshop.reserved<workshop.capacity){
+if(available){
 
 element.addEventListener("click",()=>{
 openBooking(workshop);
@@ -1384,6 +1520,7 @@ ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}
 ${w.time?`Čas: ${w.time}<br>`:""}
 Místo: ${w.location}<br>
 ${w.price}
+${occupancyHTML(w)}
 </div>
 
 <div class="workshop-status">${getStatus(w)}</div>
@@ -1395,16 +1532,6 @@ ${w.price}
 
 }
 
-document.getElementById("prevMonth").addEventListener("click",()=>{
-currentDate.setMonth(currentDate.getMonth()-1);
-renderCalendar();
-});
-
-document.getElementById("nextMonth").addEventListener("click",()=>{
-currentDate.setMonth(currentDate.getMonth()+1);
-renderCalendar();
-});
-
 
 /* REZERVACE */
 
@@ -1412,16 +1539,31 @@ const bookingModal=document.getElementById("bookingModal");
 
 function openBooking(workshop){
 
-if(!workshop.public||workshop.reserved>=workshop.capacity)return;
+const occupancy=getOccupancy(workshop);
+
+if(!workshop.public||occupancy.available<=0)return;
 
 const d=new Date(workshop.date+"T12:00:00");
-const formatted=d.toLocaleDateString("cs-CZ");
+
+const formatted=d.toLocaleDateString("cs-CZ",{
+day:"numeric",
+month:"long",
+year:"numeric"
+});
 
 document.getElementById("modalWorkshop").innerHTML=`
-<strong>${workshop.title}</strong><br>
-${formatted} · ${workshop.time}<br>
-${workshop.location}<br><br>
-${workshop.price}
+
+<h3>${workshop.title}</h3>
+
+<p>📅 ${formatted}</p>
+<p>🕒 ${workshop.time} · 3–4 hodiny</p>
+<p>📍 ${workshop.location}</p>
+
+<div class="booking-price">
+<span>Cena kurzu</span>
+<strong>${workshop.price}</strong>
+</div>
+
 `;
 
 document.getElementById("selectedWorkshop").value=
@@ -1429,6 +1571,7 @@ document.getElementById("selectedWorkshop").value=
 
 bookingModal.classList.add("show");
 bookingModal.setAttribute("aria-hidden","false");
+
 document.body.style.overflow="hidden";
 
 }
