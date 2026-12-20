@@ -1,823 +1,1086 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FG Coffee — Kurzy & Workshopy</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="FG Coffee">
+<meta property="og:description" content="Mobilní coffee bar a výběrová káva.">
+<meta property="og:image" content="https://fgcoffee.cz/hero.jpeg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fgcoffee.cz">
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>FG Coffee</title>
+  <meta name="description" content="FG Coffee — mobilní coffee bar pro svatby, eventy a oslavy. Výběrová káva, kurzy a coffee spot v Chyňavě.">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#f5f3ef;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-.hero{padding:120px 24px 90px;text-align:center}
-.hero h1{font-size:clamp(38px,6vw,68px);letter-spacing:5px;margin-bottom:18px}
-.hero p{font-size:20px;max-width:760px;margin:auto;color:#555}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-.button{display:inline-block;padding:14px 28px;border-radius:999px;background:#111;color:white;border:none;transition:.25s;font-size:14px;font-weight:500}
-.button:hover{transform:translateY(-2px);opacity:.9}
-.button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-.container{max-width:1150px;margin:auto;padding:0 24px 100px}
-.section{margin-bottom:100px}
-.section h3{font-size:13px;text-transform:uppercase;letter-spacing:3px;margin-bottom:30px;color:#777}
+  <style>
 
-/* KURZOVÉ KARTY */
-.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.course-card{background:white;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.04);transition:.25s;cursor:pointer}
-.course-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.09)}
-.course-card:focus-visible{outline:3px solid #555;outline-offset:4px}
-.course-card img{width:100%;height:245px;object-fit:cover;display:block}
-.course-content{padding:27px}
-.course-content h4{font-size:24px;line-height:1.25;margin-bottom:12px}
-.course-content p{color:#666;font-size:14px;margin-bottom:20px}
-.course-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tag{background:#f5f3ef;padding:8px 12px;border-radius:999px;font-size:12px}
-.price{font-size:28px;font-weight:700;line-height:1.3}
-.card-more{margin-top:17px;font-size:13px;font-weight:600;color:#777}
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
 
-/* DETAIL KURZU */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;z-index:1000;overflow-y:auto}
-.modal.show{opacity:1;pointer-events:auto}
-.modal-box{background:white;width:100%;max-width:760px;border-radius:28px;position:relative;max-height:92vh;overflow-y:auto}
-.modal-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:none;border-radius:50%;background:#f5f3ef;font-size:23px;z-index:5;display:flex;align-items:center;justify-content:center}
-.detail-body{padding:38px}
-.detail-title{font-size:clamp(27px,4vw,36px);line-height:1.2;margin-bottom:12px;padding-right:35px}
-.detail-price{font-size:24px;font-weight:600;margin-bottom:20px;line-height:1.3}
-.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
-.stat{background:#f5f3ef;border-radius:16px;padding:15px;font-size:13px}
-.stat strong{display:block;font-size:14px;margin-top:3px}
-.detail-tabs{display:flex;gap:7px;border-bottom:1px solid #eee;margin-bottom:25px;overflow-x:auto}
-.detail-tab{background:none;border:0;padding:13px 16px;color:#888;font-size:13px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
-.detail-tab.active{color:#111;border-bottom-color:#111}
-.tab-content h3{font-size:18px;margin:22px 0 10px}
-.tab-content p{color:#555;font-size:14px;margin-bottom:13px}
-.tab-content ul{padding-left:20px;color:#555;font-size:14px;margin-bottom:18px}
-.tab-content li{margin-bottom:6px}
-.program-block{padding:17px 19px;background:#f5f3ef;border-radius:16px;margin-bottom:12px}
-.program-block h4{font-size:14px;margin-bottom:8px}
-.program-block ul{margin-bottom:0}
-.detail-dates{margin-top:30px;padding-top:25px;border-top:1px solid #eee}
-.detail-dates h3{font-size:19px;margin-bottom:17px}
+    html{
+      scroll-behavior:smooth;
+    }
 
-/* OBSAZENOST */
-.occupancy{margin-top:13px;width:100%}
-.occupancy-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#666;margin-bottom:7px}
-.occupancy-label strong{color:#222;font-weight:600}
-.occupancy-track{height:7px;background:#e5e2dc;border-radius:20px;overflow:hidden}
-.occupancy-fill{height:100%;background:#9b8064;border-radius:20px;transition:width .25s}
-.occupancy-available{font-size:12px;margin-top:7px;color:#6b8069;font-weight:500}
-.occupancy-full{color:#999}
-.date-card{background:#f5f3ef;border-radius:17px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px;flex-wrap:wrap}
-.date-card strong{display:block;font-size:15px}
-.date-card span{font-size:12px;color:#666}
-.date-card .button{font-size:12px;padding:11px 18px}
-.date-card-info{flex:1;min-width:180px}
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f5f3ef;
+      color:#111;
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
 
-/* KALENDÁŘ */
-.calendar-modern{background:white;border-radius:28px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.04);max-width:780px}
-.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
-.calendar-current{text-align:center}
-.calendar-current h4{font-size:24px}
-.calendar-current span{font-size:12px;color:#777}
-.calendar-nav{width:42px;height:42px;border:none;border-radius:50%;background:#f5f3ef;font-size:17px;transition:.2s}
-.calendar-nav:hover{background:#111;color:white}
-.calendar-days,.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.calendar-days{margin-bottom:10px;color:#999;font-size:11px;text-transform:uppercase;letter-spacing:1px}
-.calendar-days div{text-align:center}
-.calendar-day{aspect-ratio:1;background:#f5f3ef;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;font-size:14px}
-.calendar-day.empty{background:transparent}
-.calendar-day.active{background:#111;color:white;cursor:pointer}
-.calendar-day.full{background:#bcbcbc;color:white;cursor:default}
-.calendar-day.active:hover{transform:translateY(-2px)}
-.calendar-info{margin-top:25px;padding-top:20px;border-top:1px solid #eee;font-size:14px;color:#666}
-.workshop-list{margin-top:20px;display:flex;flex-direction:column;gap:12px}
-.workshop-item{background:#f5f3ef;border-radius:17px;padding:18px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.workshop-date{min-width:85px;font-size:13px;color:#777}
-.workshop-content{flex:1;font-size:13px;color:#666}
-.workshop-content strong{display:block;color:#111;margin-bottom:4px}
-.workshop-status{background:white;border:0;border-radius:999px;padding:7px 11px;font-size:11px;white-space:nowrap}
-button.workshop-reserve{cursor:pointer;color:#222;font:inherit;font-size:11px}
-button.workshop-reserve:disabled{color:#999;cursor:not-allowed}
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
 
-/* REZERVACE */
-.booking-summary{background:#f5f3ef;border-radius:18px;padding:22px;margin:20px 0 25px}
-.booking-summary h3{font-size:19px;line-height:1.35;font-weight:600;margin-bottom:18px}
-.booking-details{display:grid;gap:15px}
-.booking-detail{display:flex;flex-direction:column;gap:2px}
-.booking-detail span{font-size:11px;color:#85817a;text-transform:uppercase;letter-spacing:1px}
-.booking-detail strong{font-size:14px;font-weight:500;color:#222}
-.booking-summary .booking-price{border-top:1px solid #dcd8d0;margin-top:20px;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
-.booking-summary .booking-price span{font-size:13px;color:#666}
-.booking-summary .booking-price strong{font-size:21px;font-weight:600;color:#111}
-.form-group{margin-bottom:15px}
-.form-group input,.form-group textarea{width:100%;padding:16px 18px;border:0;border-radius:15px;background:#f5f3ef;font-size:14px;outline:none}
-.form-group input:focus,.form-group textarea:focus{box-shadow:0 0 0 2px #aaa}
-.form-group textarea{min-height:110px;resize:vertical}
-.gdpr{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#666;margin:20px 0}
-.gdpr input{margin-top:5px}
-.gdpr a{text-decoration:underline}
-.booking-info{margin-top:25px;padding-top:20px;border-top:1px solid #eee;font-size:13px;color:#666}
-.booking-info strong{color:#111}
+    .topbar{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      padding:28px 42px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:100;
+    }
 
-footer{text-align:center;padding:50px 20px;color:#777;font-size:13px}
+    .logo{
+      color:white;
+      font-size:14px;
+      letter-spacing:3px;
+      font-weight:600;
+    }
 
-/* FOTOGALERIE FG COFFEE */
-.story-photo-wrap{
-position:relative;
-z-index:2;
-margin:-34px auto 48px;
-padding:0 24px;
-max-width:1180px;
-}
-.story-gallery{
-display:grid;
-grid-template-columns:repeat(5,minmax(0,1fr));
-align-items:center;
-gap:clamp(12px,2vw,25px);
-}
-.story-photo{
-margin:0;
-padding:8px;
-background:#fff;
-border-radius:4px;
-box-shadow:0 14px 32px rgba(35,28,20,.16);
-aspect-ratio:3 / 4;
-overflow:hidden;
-transition:transform .3s ease,box-shadow .3s ease;
-}
-.story-photo:nth-child(1){transform:rotate(-4deg) translateY(8px)}
-.story-photo:nth-child(2){transform:rotate(3deg) translateY(-8px)}
-.story-photo:nth-child(3){transform:rotate(-2deg) translateY(5px)}
-.story-photo:nth-child(4){transform:rotate(4deg) translateY(-7px)}
-.story-photo:nth-child(5){transform:rotate(-3deg) translateY(9px)}
-.story-photo:hover{transform:rotate(0deg) translateY(-5px) scale(1.025);box-shadow:0 20px 42px rgba(35,28,20,.22)}
-.story-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+    .logo img{
+      height:42px;
+      width:auto;
+      display:block;
+    }
 
-/* MOBILNÍ ZOBRAZENÍ */
-@media(max-width:950px){
-.course-grid{grid-template-columns:1fr 1fr}
-}
+    .hero-main-logo{
+      width:220px;
+      height:auto;
+      display:block;
+      margin:0 auto 24px auto;
+    }
 
-@media(max-width:650px){
-.hero{padding:85px 20px 65px}
-.story-photo-wrap{margin:-22px auto 38px;padding:0 12px;height:255px;overflow:hidden}
-.story-gallery{display:block;position:relative;height:100%}
-.story-photo{position:absolute;top:18px;width:43%;height:218px;padding:6px}
-.story-photo:nth-child(1){left:-2%;top:22px;z-index:1;transform:rotate(-9deg)}
-.story-photo:nth-child(2){left:12%;top:7px;z-index:2;transform:rotate(6deg)}
-.story-photo:nth-child(3){left:28%;top:20px;z-index:3;transform:rotate(-4deg)}
-.story-photo:nth-child(4){left:44%;top:5px;z-index:4;transform:rotate(7deg)}
-.story-photo:nth-child(5){left:60%;top:19px;z-index:5;transform:rotate(-6deg)}
-.story-photo:hover{z-index:8;transform:rotate(0deg) translateY(-5px) scale(1.04)}
-.hero h1{letter-spacing:3px}
-.hero p{font-size:17px}
-.course-grid{grid-template-columns:1fr}
-.course-card img{height:230px}
-.calendar-modern{padding:18px}
-.calendar-days,.calendar-grid{gap:5px}
-.calendar-day{border-radius:9px;font-size:12px}
-.workshop-item{flex-direction:column}
-.detail-body{padding:25px}
-.detail-stats{gap:7px}
-.stat{padding:10px;font-size:11px}
-.stat strong{font-size:12px}
-.detail-price{font-size:21px;font-weight:600;margin-bottom:18px}
-.detail-title{font-size:27px}
-.detail-tabs{gap:2px}
-.detail-tab{padding:12px 11px;font-size:12px}
-.date-card{align-items:flex-start}
-}
-</style>
+    .ect-link{
+      display:none;
+    }
+
+    .topbar nav{
+      display:flex;
+      gap:28px;
+    }
+
+    .topbar nav a{
+      color:white;
+      font-size:14px;
+      opacity:0.85;
+      transition:0.2s ease;
+    }
+
+    .topbar nav a:hover{
+      opacity:1;
+    }
+
+    .hero{
+      height:100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('hero.jpeg');
+      background-size:cover;
+      background-position:70% 75%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:1000px;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero h1{
+      font-size:82px;
+      letter-spacing:8px;
+      margin-bottom:12px;
+      font-weight:700;
+    }
+
+    .hero h2{
+      font-size:22px;
+      font-weight:400;
+      margin-bottom:24px;
+      opacity:0.9;
+    }
+
+    .hero p{
+      font-size:18px;
+      margin-bottom:40px;
+      opacity:0.9;
+    }
+
+    .buttons{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .button{
+      padding:14px 28px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.3);
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      transition:0.3s ease;
+      display:inline-block;
+    }
+
+    .button:hover{
+      background:white;
+      color:black;
+    }
+
+    .container{
+      max-width:1050px;
+      margin:auto;
+      padding:120px 24px;
+    }
+
+    .section{
+      margin-bottom:110px;
+    }
+
+    .section h3{
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      margin-bottom:26px;
+      color:#777;
+    }
+
+    .text{
+      font-size:20px;
+      max-width:760px;
+    }
+
+    .text a{
+      color:inherit;
+      text-decoration:underline !important;
+      text-underline-offset:3px;
+    }
+
+    .text a:hover{
+      opacity:0.7;
+    }
+
+    /* AKCE */
+    .events-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:4px;
+    }
+
+    .event{
+      display:flex;
+      align-items:center;
+      min-height:88px;
+      padding:15px 20px;
+      border:1px solid #dedbd5;
+      border-radius:16px;
+      background:rgba(255,255,255,0.35);
+    }
+
+    .event-date{
+      width:102px;
+      flex-shrink:0;
+      display:flex;
+      flex-direction:column;
+      padding-right:18px;
+      border-right:1px solid #dedbd5;
+    }
+
+    .event-date span{
+      margin-bottom:3px;
+      font-size:10px;
+      font-weight:600;
+      letter-spacing:2px;
+      color:#85827c;
+    }
+
+    .event-date strong{
+      font-size:24px;
+      line-height:1;
+      font-weight:700;
+      letter-spacing:-0.5px;
+    }
+
+    .event-date small{
+      margin-top:4px;
+      font-size:12px;
+      color:#77736d;
+    }
+
+    .event-info{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      padding-left:18px;
+    }
+
+    .event-info strong{
+      font-size:17px;
+      font-weight:700;
+      letter-spacing:-0.2px;
+    }
+
+    .event-info span{
+      font-size:13px;
+      line-height:1.4;
+      color:#77736d;
+    }
+
+    .upcoming-spot{
+      display:flex;
+      align-items:baseline;
+      gap:13px;
+      margin-top:22px;
+      padding-left:2px;
+    }
+
+    .upcoming-spot span{
+      font-size:10px;
+      font-weight:600;
+      letter-spacing:2.2px;
+      color:#99958e;
+    }
+
+    .upcoming-spot strong{
+      font-size:14px;
+      font-weight:500;
+      color:#55524d;
+    }
+
+    .menu{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .menu-card{
+      background:white;
+      padding:26px;
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.04);
+      transition:0.25s ease;
+    }
+
+    .menu-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 35px rgba(0,0,0,0.08);
+    }
+
+    .menu-card h4{
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .menu-card p{
+      color:#666;
+      font-size:15px;
+    }
+
+    .roastery-box{
+      background:white;
+      padding:20px 22px;
+      border-radius:22px;
+      margin-top:-8px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.04);
+      max-width:380px;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    .roastery-label{
+      font-size:10px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:#888;
+      margin-bottom:8px;
+    }
+
+    .roastery-name{
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:6px;
+      line-height:1.2;
+    }
+
+    .roastery-text{
+      color:#666;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .roastery-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .slider-wrapper{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .slider{
+      overflow:hidden;
+      border-radius:32px;
+      width:100%;
+    }
+
+    .slides{
+      display:flex;
+      transition:transform 0.5s ease;
+    }
+
+    .slides img{
+      width:100%;
+      min-width:100%;
+      height:620px;
+      object-fit:cover;
+    }
+
+    .slider-btn{
+      width:54px;
+      height:54px;
+      border:none;
+      border-radius:999px;
+      background:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      cursor:pointer;
+      font-size:20px;
+      transition:0.2s ease;
+    }
+
+    .slider-btn:hover{
+      transform:scale(1.05);
+    }
+
+    .feature-banner{
+      height:680px;
+      border-radius:40px;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('gallery4.jpg');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:end;
+      padding:60px;
+    }
+
+    .feature-overlay{
+      max-width:500px;
+      color:white;
+    }
+
+    .feature-label{
+      font-size:11px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      opacity:0.7;
+      margin-bottom:16px;
+    }
+
+    .feature-banner h2{
+      font-size:52px;
+      line-height:1;
+      margin-bottom:18px;
+    }
+
+    .feature-banner p{
+      font-size:18px;
+      line-height:1.7;
+      opacity:0.9;
+      margin-bottom:28px;
+    }
+
+    .feature-banner a{
+      display:inline-block;
+      padding:14px 28px;
+      border-radius:999px;
+      background:white;
+      color:black;
+      font-weight:500;
+    }
+
+    .contact-box{
+      background:#111;
+      color:white;
+      padding:42px;
+      border-radius:32px;
+    }
+
+    .contact-box p{
+      margin-bottom:18px;
+      font-size:17px;
+    }
+
+    .mail{
+      font-size:22px;
+      font-weight:600;
+      display:block;
+      transition:0.2s ease;
+    }
+
+    .mail:hover{
+      opacity:0.7;
+    }
+
+    .contact-sub{
+      font-size:11px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.5);
+      margin-top:4px;
+      margin-bottom:18px;
+    }
+
+    .contact-item{
+      margin-bottom:8px;
+    }
+
+    .opening-section{
+      max-width:700px;
+      margin:0 auto 80px;
+      text-align:left;
+    }
+
+    .weekend-label{
+      font-size:.95rem;
+      letter-spacing:8px;
+      text-transform:uppercase;
+      color:#8b8b8b;
+      margin-bottom:24px;
+      font-weight:600;
+    }
+
+    .weekend-date{
+      font-size:3.5rem;
+      line-height:1;
+      margin:0 0 20px;
+      font-weight:800;
+    }
+
+    .weekend-location{
+      font-size:1.3rem;
+      margin-bottom:30px;
+    }
+
+    .weekend-hours{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .weekend-hours div{
+      font-size:1.35rem;
+      font-weight:700;
+      line-height:1.8;
+    }
+
+    footer{
+      text-align:center;
+      padding:60px 20px;
+      color:#777;
+      font-size:14px;
+    }
+
+    @media (max-width:768px){
+
+      .topbar{
+        padding:24px 20px;
+      }
+
+      .topbar nav{
+        gap:16px;
+      }
+
+      .topbar nav a{
+        font-size:13px;
+      }
+
+      .hero{
+        background-position:75% 80%;
+      }
+
+      .hero h1{
+        font-size:52px;
+        letter-spacing:4px;
+      }
+
+      .hero h2{
+        font-size:18px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .hero-main-logo{
+        width:220px;
+      }
+
+      .text{
+        font-size:18px;
+      }
+
+      .roastery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .slides img{
+        height:240px;
+        object-position:center;
+        border-radius:24px;
+      }
+
+      .slider-wrapper{
+        gap:8px;
+      }
+
+      .slider-btn{
+        width:42px;
+        height:42px;
+        font-size:16px;
+      }
+
+      .feature-banner{
+        height:360px;
+        padding:24px;
+        border-radius:28px;
+      }
+
+      .feature-banner h2{
+        font-size:30px;
+        line-height:1.05;
+      }
+
+      .feature-banner p{
+        font-size:16px;
+      }
+
+      .contact-box{
+        padding:30px;
+      }
+
+      .mail{
+        font-size:20px;
+        word-break:break-word;
+      }
+
+      .roastery-box{
+        max-width:100%;
+      }
+
+      .ect-link{
+        margin-top:24px;
+      }
+
+      .ect-link img{
+        width:90px;
+      }
+
+      .events-list{
+        grid-template-columns:1fr;
+        gap:12px;
+      }
+
+      .event{
+        min-height:88px;
+        padding:15px 18px;
+      }
+
+      .event-date{
+        width:95px;
+        padding-right:16px;
+      }
+
+      .event-date strong{
+        font-size:23px;
+      }
+
+      .event-info{
+        padding-left:16px;
+      }
+
+      .event-info strong{
+        font-size:17px;
+      }
+
+      .event-info span{
+        font-size:13px;
+      }
+
+      .upcoming-spot{
+        margin-top:22px;
+        gap:10px;
+        flex-wrap:wrap;
+      }
+
+      .upcoming-spot span{
+        font-size:10px;
+      }
+
+      .upcoming-spot strong{
+        font-size:14px;
+      }
+    }
+
+  </style>
 </head>
+
+
 
 <body>
 
-<section class="hero">
-<h1>KURZY & WORKSHOPY</h1>
-<p>
-Od základního baristického kurzu přes latte art až po objevování chutí kávy.
-Individuální i skupinové kurzy pod vedením Filipa Grygara.
-</p>
-<br><br>
-<a class="button" href="/">← Zpět na hlavní stránku</a>
-</section>
+  <header class="topbar">
 
-<div class="container">
-<section class="section">
-<h3>Kurzy</h3>
-<div class="course-grid">
+    <a href="index.html" class="logo">
+  <img src="FGCoffee.logo.png" alt="FG Coffee">
+</a>
 
-<div class="course-card" data-course="barista" tabindex="0" role="button" aria-label="Detail základního baristického kurzu">
-<img src="/gallery4.jpg" alt="Baristický kurz a příprava kávy">
-<div class="course-content">
-<h4>Základní baristický kurz</h4>
-<p>Objev svět výběrové kávy, nauč se připravovat espresso, pracovat s mlékem a osvoj si základy práce za barem.</p>
-<div class="course-meta">
-<span class="tag">3–4 hodiny</span>
-<span class="tag">2–4 osoby</span>
-</div>
-<div class="price">3 800 Kč</div>
-<div class="card-more">Zjistit více a zobrazit termíny →</div>
-</div>
-</div>
+    <nav>
 
-<div class="course-card" data-course="latte" tabindex="0" role="button" aria-label="Detail kurzu latte art">
-<img src="/latte_art2.jpg" alt="Latte art">
-<div class="course-content">
-<h4>Základní latte art</h4>
-<p>Jak správně napěnit mléko a vytvořit své první srdíčko nebo tulipán. Osvojíš si základní techniky nalévání.</p>
-<div class="course-meta">
-<span class="tag">3 hodiny</span>
-<span class="tag">2–3 osoby</span>
-</div>
-<div class="price">2 500 Kč</div>
-<div class="card-more">Zjistit více →</div>
-</div>
-</div>
+      <a href="kurzy">
+        Kurzy
+      </a>
 
-<div class="course-card" data-course="cupping" tabindex="0" role="button" aria-label="Detail skupinového cuppingu">
-<img src="/cupping1.jpg" alt="Cupping výběrové kávy">
-<div class="course-content">
-<h4>Skupinový cupping</h4>
-<p>Řízená degustace výběrových káv a objevování chutí napříč zpracováním i původem.</p>
-<div class="course-meta">
-<span class="tag">2 hodiny</span>
-<span class="tag">Až 11 osob</span>
-</div>
-<div class="price">300 Kč</div>
-<div class="card-more">Zjistit více →</div>
-</div>
+      <a href="akce">
+        Coffee Bar
+      </a>
+
+
+    </nav>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <img class="hero-main-logo" src="FGCoffee.logo.png" alt="FG Coffee">
+
+      <h2>Mobilní coffee bar</h2>
+
+      <p>
+        & Coffee Spot Před Vraty.
+      </p>
+
+      <div class="buttons">
+    <a class="button" href="https://instagram.com/fgcoffeebar" target="_blank">
+        Instagram
+    </a>
+
+    <a class="button" href="#open">
+        Coffee Spot
+    </a>
 </div>
 
-</div>
-</section>
+<a class="ect-link"
+   href="https://europeancoffeetrip.com/"
+   target="_blank">
 
-<section class="section">
-<h3>Kalendář kurzů</h3>
-<div class="calendar-modern">
-<div class="calendar-top">
-<button class="calendar-nav" id="prevMonth" aria-label="Předchozí měsíc">←</button>
-<div class="calendar-current">
-<h4 id="calendarMonth"></h4>
-<span>Klikni na veřejný termín pro rezervaci.</span>
-</div>
-<button class="calendar-nav" id="nextMonth" aria-label="Následující měsíc">→</button>
-</div>
+    <img src="ect-badge.png" alt="">
+</a>
 
-<div class="calendar-days">
-<div>Po</div><div>Út</div><div>St</div><div>Čt</div><div>Pá</div><div>So</div><div>Ne</div>
-</div>
+    </div>
 
-<div class="calendar-grid" id="calendarGrid"></div>
-<div class="calendar-info" id="calendarInfo"></div>
-<div class="workshop-list" id="workshopList"></div>
-</div>
-</section>
-</div>
+  </section>
 
-<div class="story-photo-wrap">
-<div class="story-gallery">
-<figure class="story-photo">
-<img src="/fg-gallery-1.webp" alt="Společná fotografie z baristického setkání FG Coffee">
-</figure>
-<figure class="story-photo">
-<img src="/fg-gallery-2.webp" alt="Ukázky latte art připravené během kurzu">
-</figure>
-<figure class="story-photo">
-<img src="/fg-gallery-3.jpeg" alt="Degustace výběrové kávy během cuppingu">
-</figure>
-<figure class="story-photo">
-<img src="/fg-gallery-4.webp" alt="Účastníci baristického kurzu s certifikáty">
-</figure>
-<figure class="story-photo">
-<img src="/fg-gallery-5.webp" alt="Praktická příprava kávy během baristického kurzu">
-</figure>
-</div>
-</div>
+  <div class="container">
 
-<footer>Filip Grygar © 2027</footer>
+    <section class="section" id="open">
 
-<!-- DETAIL KURZU -->
-<div class="modal" id="detailModal" aria-hidden="true">
-<div class="modal-box">
-<button class="modal-close" id="closeDetail" aria-label="Zavřít">×</button>
-<div class="detail-body">
-<h2 class="detail-title" id="detailTitle"></h2>
-<div class="detail-price" id="detailPrice"></div>
-<div class="detail-stats" id="detailStats"></div>
-<div class="detail-tabs" id="detailTabs">
-<button class="detail-tab active" data-tab="course">O kurzu</button>
-<button class="detail-tab" data-tab="program">Program</button>
-<button class="detail-tab" data-tab="lecturer">O mně</button>
-</div>
-<div class="tab-content" id="detailContent"></div>
-<div class="detail-dates" id="detailDates"></div>
-</div>
-</div>
-</div>
+      <h3>Kde nás potkáte?</h3>
 
-<!-- REZERVAČNÍ OKNO -->
-<div class="modal" id="bookingModal" aria-hidden="true">
-<div class="modal-box">
-<div class="detail-body">
-<button class="modal-close" id="closeBooking" aria-label="Zavřít">×</button>
-<div class="detail-title">Rezervace kurzu</div>
-<div class="booking-summary" id="modalWorkshop"></div>
+      <div class="events-list">
 
-<form id="bookingForm" action="https://formspree.io/f/xdabjolz" method="POST">
-<div class="form-group">
-<input type="text" name="Jméno" placeholder="Jméno a příjmení" required>
-</div>
-<div class="form-group">
-<input type="tel" name="Telefon" placeholder="Telefon" required>
-</div>
-<div class="form-group">
-<input type="email" name="Email" placeholder="E-mail" required>
-</div>
-<div class="form-group">
-<input type="text" name="Fakturační adresa" placeholder="Fakturační adresa" required>
-</div>
-<div class="form-group">
-<textarea name="Poznámka" placeholder="Poznámka"></textarea>
-</div>
-<input type="hidden" name="Kurz" id="selectedWorkshop">
+        <div class="event">
+          <div class="event-date">
+            <span></span>
+            <strong></strong>
+            <small></small>
+          </div>
 
-<div class="gdpr">
-<input type="checkbox" name="GDPR souhlas" value="Ano" required>
-<div>Souhlasím se zpracováním osobních údajů dle
-<a href="/gdpr/" target="_blank" rel="noopener noreferrer">GDPR podmínek</a>.
-</div>
+          <div class="event-info">
+            <strong>AKTUÁLNĚ NEMÁME ŽÁDNÉ AKCE</strong>
+            <span>V připadě zájmu stačí napsat na: ahoj@fgcoffee.cz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="upcoming-spot">
+        <span>COFFEE SPOT CHYŇAVA</span>
+        <strong>Připravujeme něco víc, pssst! :D.</strong>
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h3>Tento víkend na kávě</h3>
+
+      <div class="roastery-grid">
+
+        
+      <div class="roastery-box">
+
+        <div class="roastery-label">
+          Tento víkend na espressu
+        </div>
+
+        <div class="roastery-name">
+          BeBerry
+        </div>
+
+        <div class="roastery-text">
+         Kolumbie - MIRIAM QUESADA ENCISO<br>
+          zpracování: anaerobní naturální<br>
+          lesní jahody • červené hrozny • multivitamin • čokoláda
+        </div>
+
+      </div>
+
+        <div class="roastery-box">
+
+    <div class="roastery-label">
+      Tento víkend na filtru
+    </div>
+
+    <div class="roastery-name">
+      The naughty dog
+
+    </div>
+
+    <div class="roastery-text">
+      Ethiopie - LALESA LEMONGRASS<br>
+      zpracování: suché, fermentované s listy citronové trávy<br>
+      žluté květy • maliny • pistáciové pralinky • oranžové víno
+    </div>
+
+  </div>
+
 </div>
 
-<button class="button" type="submit" id="submitBooking">Odeslat rezervaci</button>
-</form>
+    </section>
 
-<div class="booking-info">
-<strong>Platba kurzu</strong><br><br>
-Na základě potvrzení rezervace bude vystavena faktura, která ti bude doručena na e-mail.
-Přesné informace k místu konání a další organizační informace obdržíš po potvrzení rezervace.
-</div>
-</div>
-</div>
-</div>
+    <section class="section">
 
-<script>
-/* TERMÍNY KURZŮ */
-const workshops = [
-{
-date:"2027-01-15",
-title:"Základní baristický kurz",
-time:"17:00",
-location:"Pražírna co•bean, Králův Dvůr",
-price:"3 800 Kč",
-capacity:4,
-reserved:3,
-public:true
-},
-{
-date:"2027-01-25",
-title:"Základní baristický kurz",
-time:"17:00",
-location:"Pražírna co•bean, Králův Dvůr",
-price:"3 800 Kč",
-capacity:4,
-reserved:2,
-public:true
-},
-{
-date:"2027-01-29",
-title:"Soukromé školení – kavárna Chomutov",
-time:"",
-location:"Chomutov",
-price:"Soukromé školení",
-capacity:0,
-reserved:0,
-public:false
-}
-];
+      <h3>Co u nás najdeš</h3>
 
-const monthNames=["Leden","Únor","Březen","Duben","Květen","Červen","Červenec","Srpen","Září","Říjen","Listopad","Prosinec"];
-let currentDate=new Date(2027,0,1);
+      <div class="menu">
 
-/* OBSAH KURZŮ */
-const courses={
-barista:{
-title:"Základní baristický kurz",
-price:"3 800 Kč",
-stats:[["Kapacita","2–4 osoby"],["Délka","3–4 hodiny"],["Lektor","Filip Grygar"]],
-course:`
-<h3>O kurzu</h3>
-<p>V kurzu vás provedu základy výběrové kávy, naučím vás správně nastavit mlýnek, připravit espresso, vyšlehat mléko a vytvořit první obrázek do cappuccina.</p>
-<p>Velkou část kurzu tvoří praktický trénink přímo u kávovaru. Všechny postupy si sami vyzkoušíte, několikrát zopakujete a osvojíte si je tak, abyste je dokázali samostatně využít v praxi.</p>
-<p>Kurz je určen začínajícím baristům, budoucím kavárníkům i domácím nadšencům, kteří chtějí posunout svou přípravu kávy na vyšší úroveň.</p>
-`,
-program:`
-<h3>Co se na kurzu naučíte?</h3>
-<div class="program-block">
-<h4>01 · Svět kávy</h4>
-<ul>
-<li>Původ, pěstování a zpracování kávy</li>
-<li>Pražení a chuťové profily</li>
-<li>Skladování kávy a její spotřeba</li>
-</ul>
-</div>
-<div class="program-block">
-<h4>02 · Příprava kávy</h4>
-<ul>
-<li>Nastavení mlýnku a příprava espressa</li>
-<li>Správná extrakce a práce s recepturou</li>
-<li>Příprava základních kávových nápojů</li>
-<li>Šlehání mléka a příprava mléčných kávových nápojů</li>
-</ul>
-</div>
-<div class="program-block">
-<h4>03 · Péče o vybavení</h4>
-<ul>
-<li>Správná údržba a čištění kávovaru i mlýnku</li>
-<li>Organizace pracovního prostoru</li>
-</ul>
-</div>
-`,
-lecturer:`
-<h3>O mně</h3>
-<p>Jmenuji se Filip Grygar a ke kávě jsem se dostal už ve třinácti letech, kdy jsem absolvoval svůj první baristický kurz. Postupem času se z kávy stala přirozená součást mého života.</p>
-<p>Jako barista jsem začínal v Nižbořské kavárničce na zámku. Postupně jsem získával zkušenosti a dnes pracuji jako barista v berounské kavárně Mezi Dvorky. Během té doby jsem měl možnost sbírat zkušenosti i od osobností české kávové scény, jako je Ondřej Štökl, Tomo Laca a Petra Davies Veselá.</p>
-<p>V roce 2024 jsem reprezentoval pražírnu <a href="https://www.co-bean.cz" target="_blank" rel="noopener noreferrer">co-bean</a> ve dvou baristických soutěžích. V soutěži Barista roku Junior jsem zvítězil a na Barista Cup Ostrava jsem se umístil v TOP 5. Těchto umístění si velmi vážím, ještě více jsem ale vděčný za zkušenosti, které mi obě soutěže přinesly, a za lidi, které jsem díky nim měl možnost poznat.</p>
-<p>FG Coffee je pro mě příležitostí sdílet vše, co mě na kávě baví, s ostatními.</p>
-`
-},
-latte:{
-title:"Základní latte art",
-price:"2 500 Kč",
-stats:[["Kapacita","2–3 osoby"],["Délka","3 hodiny"],["Lektor","Filip Grygar"]],
-course:`
-<h3>O kurzu</h3>
-<p>V kurzu se zaměříme na správnou přípravu mléka a základní techniky latte art. Naučíte se pracovat s konvičkou, kontrolovat strukturu mléka a vytvořit první motivy.</p>
-<p>Kurz je určen pro ty, kteří již mají základní zkušenosti s přípravou espressa a chtějí se posunout dál.</p>
-`,
-program:`
-<h3>Co se naučíte?</h3>
-<div class="program-block">
-<h4>01 · Mléko</h4>
-<ul>
-<li>Výběr a příprava mléka</li>
-<li>Správná technika šlehání</li>
-<li>Práce s texturou mléka</li>
-</ul>
-</div>
-<div class="program-block">
-<h4>02 · Latte art</h4>
-<ul>
-<li>Správné držení konvičky</li>
-<li>Technika nalévání</li>
-<li>První motivy – srdce a tulipán</li>
-<li>Praktický trénink</li>
-</ul>
-</div>
-`,
-lecturer:`
-<h3>O mně</h3>
-<p>Jmenuji se Filip Grygar a ke kávě jsem se dostal už ve třinácti letech, kdy jsem absolvoval svůj první baristický kurz.</p>
-<p>Postupně jsem získával zkušenosti v kavárnách i na baristických soutěžích. V roce 2024 jsem zvítězil v soutěži Barista roku Junior a umístil se v TOP 5 na Barista Cup Ostrava.</p>
-<p>FG Coffee je pro mě příležitostí sdílet vše, co mě na kávě baví, s ostatními.</p>
-`
-},
-cupping:{
-title:"Skupinový cupping",
-price:"300 Kč",
-stats:[["Kapacita","Až 11 osob"],["Délka","2 hodiny"],["Lektor","Filip Grygar"]],
-course:`
-<h3>O kurzu</h3>
-<p>Řízená degustace výběrových káv a objevování chutí napříč zpracováním i původem. Společně ochutnáme 9–12 vzorků káv z různých pražíren.</p>
-<p>Ukážeme si základní principy cuppingu, budeme porovnávat jednotlivé kávy a objevovat jejich chuťové profily.</p>
-`,
-program:`
-<h3>Co vás čeká?</h3>
-<div class="program-block">
-<h4>01 · Příprava degustace</h4>
-<ul>
-<li>Představení jednotlivých káv</li>
-<li>Původ a zpracování</li>
-</ul>
-</div>
-<div class="program-block">
-<h4>02 · Cupping</h4>
-<ul>
-<li>Ochutnávání 9–12 vzorků</li>
-<li>Porovnávání chuťových profilů</li>
-<li>Rozpoznávání acidity, sladkosti a těla</li>
-</ul>
-</div>
-`,
-lecturer:`
-<h3>O mně</h3>
-<p>Jmenuji se Filip Grygar a ke kávě jsem se dostal už ve třinácti letech. Postupně jsem získával zkušenosti v kavárnách i na baristických soutěžích.</p>
-<p>V roce 2024 jsem zvítězil v soutěži Barista roku Junior a umístil se v TOP 5 na Barista Cup Ostrava.</p>
-<p>FG Coffee je pro mě příležitostí sdílet vše, co mě na kávě baví, s ostatními.</p>
-`
-}
-};
+        <div class="menu-card">
+          <h4>esko drinky</h4>
+          <p>z výběrové kávy</p>
+        </div>
 
-/* POMOCNÁ FUNKCE OBSAZENOSTI */
-function getOccupancy(workshop){
-const reserved=Math.max(0,Math.min(workshop.reserved,workshop.capacity));
-const available=Math.max(0,workshop.capacity-reserved);
-const percent=workshop.capacity>0?Math.round((reserved/workshop.capacity)*100):0;
-return {reserved,available,percent};
-}
+        <div class="menu-card">
+          <h4>hand brew</h4>
+          <p>precizně připravená V60</p>
+        </div>
 
-function occupancyHTML(workshop){
-if(!workshop.public||workshop.capacity<=0)return "";
-const occupancy=getOccupancy(workshop);
-return `
-<div class="occupancy">
-<div class="occupancy-label">
-<span>Obsazenost</span>
-<strong>${occupancy.reserved} / ${workshop.capacity} míst</strong>
-</div>
-<div class="occupancy-track">
-<div class="occupancy-fill" style="width:${occupancy.percent}%"></div>
-</div>
-<div class="occupancy-available ${occupancy.available===0?"occupancy-full":""}">
-${occupancy.available===0?"Kurz je obsazený":`Zbývá ${occupancy.available} ${occupancy.available===1?"volné místo":occupancy.available<5?"volná místa":"volných míst"}`}
-</div>
-</div>
-`;
-}
+        <div class="menu-card">
+          <h4>fermentované limonády</h4>
+          <p>Bacilli - Fermentované bio limonády z pravého ovoce</p>
+        </div>
 
-/* OTEVŘENÍ DETAILU */
-const detailModal=document.getElementById("detailModal");
-let selectedCourse="barista";
+        <div class="menu-card">
+          <h4>něco sladkého</h4>
+          <p>poctivé domácí dezerty ke kávě</p>
+        </div>
 
-function openCourse(key){
-const course=courses[key];
-if(!course)return;
-selectedCourse=key;
-document.getElementById("detailTitle").textContent=course.title;
-document.getElementById("detailPrice").textContent=course.price;
-document.getElementById("detailStats").innerHTML=course.stats.map(item=>`
-<div class="stat">${item[0]}<strong>${item[1]}</strong></div>
-`).join("");
-document.querySelectorAll(".detail-tab").forEach(button=>button.classList.toggle("active",button.dataset.tab==="course"));
-document.getElementById("detailContent").innerHTML=course.course;
-renderCourseDates(key);
-detailModal.classList.add("show");
-detailModal.setAttribute("aria-hidden","false");
-document.body.style.overflow="hidden";
-}
+      </div>
 
-function closeDetail(){
-detailModal.classList.remove("show");
-detailModal.setAttribute("aria-hidden","true");
-document.body.style.overflow="";
-}
+    </section>
 
-/* PŘEPÍNÁNÍ ZÁLOŽEK */
-document.querySelectorAll(".detail-tab").forEach(button=>{
-button.addEventListener("click",()=>{
-const key=button.dataset.tab;
-document.querySelectorAll(".detail-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
-const course=courses[selectedCourse];
-document.getElementById("detailContent").innerHTML=course[key];
-});
-});
+    <section class="section">
 
-/* TERMÍNY V DETAILU KURZU */
-function renderCourseDates(key){
-const box=document.getElementById("detailDates");
-if(key!=="barista"){
-box.innerHTML=`
-<h3>Individuální domluva</h3>
-<p style="color:#666;font-size:14px">
-Pro informace o dalších termínech napište na
-<a href="mailto:ahoj@fgcoffee.cz"><strong>ahoj@fgcoffee.cz</strong></a>.
-</p>
-`;
-return;
-}
-const dates=workshops.filter(w=>w.public&&w.title==="Základní baristický kurz");
-box.innerHTML=`
-<h3>Vypsané termíny · leden 2027</h3>
-${dates.map(w=>{
-const d=new Date(w.date+"T12:00:00");
-const formatted=d.toLocaleDateString("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
-const occupancy=getOccupancy(w);
-const available=occupancy.available>0;
-return `
-<div class="date-card">
-<div class="date-card-info">
-<strong>${formatted}</strong>
-<span>17:00 · ${w.location}</span>
-${occupancyHTML(w)}
-</div>
-<button class="button" data-book="${w.date}" ${available?"":"disabled"}>${available?"Rezervovat":"Obsazeno"}</button>
-</div>
-`;
-}).join("")}
-`;
-box.querySelectorAll("[data-book]").forEach(button=>{
-button.addEventListener("click",()=>{
-const workshop=workshops.find(w=>w.date===button.dataset.book);
-if(workshop)openBooking(workshop);
-});
-});
-}
+      <h3>O projektu</h3>
 
-/* KALENDÁŘ */
-function getStatus(w){
-if(!w.public)return "Soukromé školení";
-const occupancy=getOccupancy(w);
-if(occupancy.available===0)return "Obsazeno";
-return `${occupancy.available} volných míst`;
-}
+      <div class="text">
 
-function renderCalendar(){
-const year=currentDate.getFullYear();
-const month=currentDate.getMonth();
-document.getElementById("calendarMonth").textContent=`${monthNames[month]} ${year}`;
-const grid=document.getElementById("calendarGrid");
-grid.innerHTML="";
-const firstDay=new Date(year,month,1);
-let start=firstDay.getDay()-1;
-if(start<0)start=6;
-const days=new Date(year,month+1,0).getDate();
+        <p>
+          FG COFFEE nabízí mobilní coffee bar s důrazem na výběrovou kávu z renomovaných českých i zahraničních pražíren. Ideální řešení pro svatby, firemní akce i soukromé oslavy, kde chcete hostům dopřát perfektní kávový servis.
+        </p>
 
-for(let i=0;i<start;i++){
-const empty=document.createElement("div");
-empty.className="calendar-day empty";
-grid.appendChild(empty);
-}
+        <p>
+          Před Vraty je víkendový coffee spot v Chyňavě, který vznikl jako malý venkovní stánek. Otevřený je převážně o víkendech, jednou až dvakrát do měsíce. Jeho cílem je přinést výběrovou kávu i do menší obce a vytvořit příjemné místo pro setkávání.
+        </p>
 
-for(let day=1;day<=days;day++){
-const date=`${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
-const workshop=workshops.find(w=>w.date===date);
-const element=document.createElement("div");
-element.className="calendar-day";
-element.textContent=day;
+      </div>
 
-if(workshop){
-const available=workshop.public&&getOccupancy(workshop).available>0;
-element.classList.add(available?"active":"full");
-element.title=workshop.title+" – "+getStatus(workshop);
-if(available)element.addEventListener("click",()=>openBooking(workshop));
-}
-grid.appendChild(element);
-}
+    </section>
 
-const events=workshops.filter(w=>w.date.startsWith(`${year}-${String(month+1).padStart(2,"0")}`)).sort((a,b)=>a.date.localeCompare(b.date));
-const info=document.getElementById("calendarInfo");
-const list=document.getElementById("workshopList");
+    <section class="section">
 
-if(!events.length){
-info.innerHTML='Momentálně nejsou vypsané žádné termíny. Pro individuální domluvu napiš na <a href="mailto:ahoj@fgcoffee.cz">ahoj@fgcoffee.cz</a>.';
-list.innerHTML="";
-return;
-}
+      <h3>O mně</h3>
 
-info.textContent="Aktuálně vypsané termíny kurzů ☕";
-list.innerHTML=events.map(w=>{
-const d=new Date(w.date+"T12:00:00");
-return `
-<div class="workshop-item">
-<div class="workshop-date">${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}</div>
-<div class="workshop-content">
-<strong>${w.title}</strong>
-${w.time?`Čas: ${w.time}<br>`:""}
-Místo: ${w.location}<br>
-${w.price}
-</div>
-${w.public
-?`<button class="workshop-status workshop-reserve" data-book="${w.date}" ${getOccupancy(w).available>0?"":"disabled"}>${getOccupancy(w).available>0?"Rezervovat":"Obsazeno"}</button>`
-:`<div class="workshop-status">Soukromé školení</div>`}
-</div>
-`;
-}).join("");
+      <div class="text">
 
-list.querySelectorAll("[data-book]").forEach(button=>{
-button.addEventListener("click",()=>{
-const workshop=workshops.find(w=>w.date===button.dataset.book);
-if(workshop)openBooking(workshop);
-});
-});
-}
+        Jmenuji se Filip Grygar a ke kávě jsem se dostal už ve třinácti letech, kdy jsem absolvoval svůj první baristický kurz. Postupem času se z kávy stala přirozená součást mého života.
 
-/* OVLÁDÁNÍ ŠIPEK KALENDÁŘE */
-const prevMonthButton=document.getElementById("prevMonth");
-const nextMonthButton=document.getElementById("nextMonth");
+        <br><br>
 
-prevMonthButton.addEventListener("click",()=>{
-currentDate=new Date(currentDate.getFullYear(),currentDate.getMonth()-1,1);
-renderCalendar();
-});
+        Jako barista jsem začínal v Nižbořské kavárničce na zámku. Postupně jsem získával zkušenosti a dnes pracuji jako barista v berounské kavárně Mezi Dvorky. Během té doby jsem měl možnost sbírat zkušenosti i od osobností české kávové scény, jako je Ondřej Štökl, Tomo Laca a Petra Davies Veselá.
 
-nextMonthButton.addEventListener("click",()=>{
-currentDate=new Date(currentDate.getFullYear(),currentDate.getMonth()+1,1);
-renderCalendar();
-});
+        <br><br>
+        V roce 2024 jsem reprezentoval pražírnu
+        <a href="https://www.co-bean.cz" target="_blank">co-bean</a>
+        ve dvou baristických soutěžích. V soutěži Barista roku Junior jsem zvítězil a na Barista Cup Ostrava jsem se umístil v TOP 5. Těchto umístění si velmi vážím, ještě více jsem ale vděčný za zkušenosti, které mi obě soutěže přinesly, a za lidi, které jsem díky nim měl možnost poznat.
+        <br><br>
 
-/* REZERVACE */
-const bookingModal=document.getElementById("bookingModal");
+        FG Coffee je pro mě příležitostí sdílet vše, co mě na kávě baví, s ostatními.
+      </div>
 
-function openBooking(workshop){
-const occupancy=getOccupancy(workshop);
-if(!workshop.public||occupancy.available<=0)return;
-const d=new Date(workshop.date+"T12:00:00");
-const formatted=d.toLocaleDateString("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
+    </section>
 
-document.getElementById("modalWorkshop").innerHTML=`
-<h3>${workshop.title}</h3>
-<div class="booking-details">
-<div class="booking-detail">
-<span>Termín</span>
-<strong>${formatted}</strong>
-</div>
-<div class="booking-detail">
-<span>Čas a délka</span>
-<strong>${workshop.time} · 3–4 hodiny</strong>
-</div>
-<div class="booking-detail">
-<span>Místo konání</span>
-<strong>${workshop.location}</strong>
-</div>
-</div>
-<div class="booking-price">
-<span>Cena kurzu</span>
-<strong>${workshop.price}</strong>
-</div>
-`;
+    <section class="section">
 
-document.getElementById("selectedWorkshop").value=`${workshop.title} — ${formatted} — ${workshop.time} — ${workshop.location} — ${workshop.price}`;
-bookingModal.classList.add("show");
-bookingModal.setAttribute("aria-hidden","false");
-document.body.style.overflow="hidden";
-}
+      <h3>Z akcí</h3>
 
-function closeBooking(){
-bookingModal.classList.remove("show");
-bookingModal.setAttribute("aria-hidden","true");
-document.body.style.overflow="";
-}
+      <div class="slider-wrapper">
 
-/* KARTY KURZŮ */
-document.querySelectorAll(".course-card").forEach(card=>{
-card.addEventListener("click",()=>openCourse(card.dataset.course));
-card.addEventListener("keydown",event=>{
-if(event.key==="Enter"||event.key===" "){
-event.preventDefault();
-openCourse(card.dataset.course);
-}
-});
-});
+        <button class="slider-btn prev" onclick="moveSlide(-1)">
+          ←
+        </button>
 
-/* ZAVÍRÁNÍ MODÁLNÍCH OKEN */
-document.getElementById("closeDetail").addEventListener("click",closeDetail);
-document.getElementById("closeBooking").addEventListener("click",closeBooking);
-detailModal.addEventListener("click",event=>{if(event.target===detailModal)closeDetail()});
-bookingModal.addEventListener("click",event=>{if(event.target===bookingModal)closeBooking()});
-document.addEventListener("keydown",event=>{
-if(event.key==="Escape"){closeDetail();closeBooking()}
-});
+        <div class="slider">
 
-/* FORMULÁŘ FORMSPREE */
-const form=document.getElementById("bookingForm");
-form.addEventListener("submit",async event=>{
-event.preventDefault();
-const submit=document.getElementById("submitBooking");
-submit.disabled=true;
-submit.textContent="Odesílám...";
-try{
-const response=await fetch(form.action,{
-method:"POST",
-body:new FormData(form),
-headers:{"Accept":"application/json"}
-});
-if(response.ok){
-closeBooking();
-form.reset();
-alert("Děkuji! Rezervace byla úspěšně odeslána. Brzy se ti ozvu e-mailem. ☕");
-}else{
-alert("Rezervaci se nepodařilo odeslat. Zkus to prosím znovu nebo napiš na ahoj@fgcoffee.cz.");
-}
-}catch(error){
-alert("Nepodařilo se připojit k formuláři. Zkus to prosím znovu nebo napiš na ahoj@fgcoffee.cz.");
-}finally{
-submit.disabled=false;
-submit.textContent="Odeslat rezervaci";
-}
-});
+          <div class="slides" id="slides">
 
-/* SPUŠTĚNÍ */
-renderCalendar();
-</script>
+            <img src="foto_stanek2.jpg">
+            <img src="gallery1.jpg">
+            <img src="gallery2.jpg">
+            <img src="gallery3.jpg">
+            <img src="gallery4.jpg">
+            <img src="gallery5.jpg">
+            <img src="gallery6.jpg">
+            <img src="gallery7.jpg">
+            <img src="gallery8.jpg">
+
+          </div>
+
+        </div>
+
+        <button class="slider-btn next" onclick="moveSlide(1)">
+          →
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="feature-banner"
+           style="
+           background:
+           linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+           url('foto_um_narodni.jpg');
+           background-size:cover;
+           background-position:center;
+           ">
+
+        <div class="feature-overlay">
+
+          <div class="feature-label">
+            Mobilní coffee bar
+          </div>
+
+          <h2>
+            Káva na akcích, které mají atmosféru.
+          </h2>
+
+          <p>
+            Výběrová káva pro svatby,
+            firemní eventy i soukromé oslavy.
+          </p>
+
+          <a href="akce">
+            Coffee bar na akce
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="feature-banner">
+
+        <div class="feature-overlay">
+
+          <div class="feature-label">
+            Kurzy 
+          </div>
+
+          <h2>
+            Nauč se připravit lepší kávu doma.
+          </h2>
+
+          <p>
+          
+          </p>
+
+          <a href="kurzy">
+            Zobrazit kurzy
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h3>Kde nás najdeš</h3>
+
+      <div class="text">
+
+        FG Coffee<br>
+        Malá Strana 9<br>
+        267 07 Chyňava<br>
+        IČO: 29614929<br>
+
+        <br><br>
+
+        <a class="button" style="background:#111;color:white;border:none;" href="https://mapy.com/s/hepuvoguce" target="_blank">
+          Otevřít mapu
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="contact-box">
+
+        <h3 style="color:rgba(255,255,255,0.6);">
+          Napiš mi
+        </h3>
+
+        <p>
+          Máš zájem o coffee bar na akci, svatbu nebo oslavu?
+          Nebo jen dotaz?
+        </p>
+
+        <div class="contact-item">
+
+          <div class="contact-sub">
+            email
+          </div>
+
+          <a class="mail" href="mailto:ahoj@fgcoffee.cz">
+            ahoj@fgcoffee.cz
+          </a>
+
+        </div>
+
+        <div class="contact-item">
+
+          <div class="contact-sub">
+            instagram
+          </div>
+
+          <a class="mail" href="https://instagram.com/fgcoffeebar" target="_blank">
+            @fgcoffeebar
+          </a>
+
+        </div>
+
+        <div class="contact-item">
+
+          <div class="contact-sub">
+            telefon
+          </div>
+
+          <a class="mail" href="tel:+420725861806">
+            +420 725 861 806
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer>
+    Filip Grygar © 2026
+  </footer>
+
+  <script>
+
+    let currentSlide = 0;
+
+    const slides = document.getElementById('slides');
+
+    const totalSlides = slides.children.length;
+
+    function moveSlide(direction){
+
+      currentSlide += direction;
+
+      if(currentSlide < 0){
+        currentSlide = totalSlides - 1;
+      }
+
+      if(currentSlide >= totalSlides){
+        currentSlide = 0;
+      }
+
+      slides.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+    }
+
+    setInterval(() => {
+      moveSlide(1);
+    }, 5000);
+
+  </script>
 
 </body>
 </html>
