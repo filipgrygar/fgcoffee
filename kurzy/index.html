@@ -562,9 +562,62 @@ justify-content:space-between;
 align-items:center;
 }
 
+.booking-summary{
+    background:#f5f3ef;
+    border-radius:18px;
+    padding:22px;
+    margin:20px 0 25px;
+}
+
+.booking-summary h3{
+    font-size:19px;
+    line-height:1.35;
+    font-weight:600;
+    margin-bottom:18px;
+}
+
+.booking-details{
+    display:grid;
+    gap:15px;
+}
+
+.booking-detail{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.booking-detail span{
+    font-size:11px;
+    color:#85817a;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.booking-detail strong{
+    font-size:14px;
+    font-weight:500;
+    color:#222;
+}
+
+.booking-summary .booking-price{
+    border-top:1px solid #dcd8d0;
+    margin-top:20px;
+    padding-top:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.booking-summary .booking-price span{
+    font-size:13px;
+    color:#666;
+}
+
 .booking-summary .booking-price strong{
-font-size:21px;
-color:#111;
+    font-size:21px;
+    font-weight:600;
+    color:#111;
 }
 
 .form-group{margin-bottom:15px}
@@ -1539,43 +1592,57 @@ const bookingModal=document.getElementById("bookingModal");
 
 function openBooking(workshop){
 
-const occupancy=getOccupancy(workshop);
+    const occupancy = getOccupancy(workshop);
 
-if(!workshop.public||occupancy.available<=0)return;
+    if(!workshop.public || occupancy.available <= 0) return;
 
-const d=new Date(workshop.date+"T12:00:00");
+    const d = new Date(workshop.date + "T12:00:00");
 
-const formatted=d.toLocaleDateString("cs-CZ",{
-day:"numeric",
-month:"long",
-year:"numeric"
-});
+    const formatted = d.toLocaleDateString("cs-CZ", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
 
-document.getElementById("modalWorkshop").innerHTML=`
+    document.getElementById("modalWorkshop").innerHTML = `
 
-<h3>${workshop.title}</h3>
+        <h3>${workshop.title}</h3>
 
-<p>📅 ${formatted}</p>
-<p>🕒 ${workshop.time} · 3–4 hodiny</p>
-<p>📍 ${workshop.location}</p>
+        <div class="booking-details">
 
-<div class="booking-price">
-<span>Cena kurzu</span>
-<strong>${workshop.price}</strong>
-</div>
+            <div class="booking-detail">
+                <span>Termín</span>
+                <strong>${formatted}</strong>
+            </div>
 
-`;
+            <div class="booking-detail">
+                <span>Čas a délka</span>
+                <strong>${workshop.time} · 3–4 hodiny</strong>
+            </div>
 
-document.getElementById("selectedWorkshop").value=
-`${workshop.title} — ${formatted} — ${workshop.time} — ${workshop.location} — ${workshop.price}`;
+            <div class="booking-detail">
+                <span>Místo konání</span>
+                <strong>${workshop.location}</strong>
+            </div>
 
-bookingModal.classList.add("show");
-bookingModal.setAttribute("aria-hidden","false");
+        </div>
 
-document.body.style.overflow="hidden";
+        <div class="booking-price">
+            <span>Cena kurzu</span>
+            <strong>${workshop.price}</strong>
+        </div>
+
+    `;
+
+    document.getElementById("selectedWorkshop").value =
+        `${workshop.title} — ${formatted} — ${workshop.time} — ${workshop.location} — ${workshop.price}`;
+
+    bookingModal.classList.add("show");
+    bookingModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
 
 }
-
 function closeBooking(){
 
 bookingModal.classList.remove("show");
