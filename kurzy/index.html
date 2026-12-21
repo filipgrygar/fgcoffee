@@ -548,7 +548,7 @@ return `
 <div class="occupancy-fill" style="width:${occupancy.percent}%"></div>
 </div>
 <div class="occupancy-available ${occupancy.available===0?"occupancy-full":""}">
-${occupancy.available===0?"Kurz je obsazený":`Zbývá ${occupancy.available} ${occupancy.available===1?"volné místo":occupancy.available<5?"volná místa":"volných míst"}`}
+${occupancy.available===0?"Kurz je plně obsazený":`Zbývá ${occupancy.available} ${occupancy.available===1?"volné místo":occupancy.available<5?"volná místa":"volných míst"}`}
 </div>
 </div>
 `;
@@ -596,7 +596,7 @@ function renderCourseDates(key){
 const box=document.getElementById("detailDates");
 if(key!=="barista"){
 box.innerHTML=`
-<h3>Individuální domluva</h3>
+<h3>Nejsou vypsané termíny tohoto kurzu</h3>
 <p style="color:#666;font-size:14px">
 Pro informace o dalších termínech napište na
 <a href="mailto:ahoj@fgcoffee.cz"><strong>ahoj@fgcoffee.cz</strong></a>.
